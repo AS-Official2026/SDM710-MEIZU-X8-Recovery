@@ -1,4 +1,4 @@
-# run 46126982812 — 2026-11-28T08:45:33Z
+# run 46127609784 — 2026-11-28T08:51:25Z
 
 ## resources
 4
@@ -10,5 +10,12 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 ## build.log tail
 ```
-(no build.log)
++ echo '== envsetup =='
+== envsetup ==
++ set +u
++ source build/envsetup.sh
+/home/runner/work/_temp/6edf26d1-f1f2-4eda-bcd2-d2478997802c.sh: line 8: build/envsetup.sh: No such file or directory
++ echo ENVSETUP_FAILED
+ENVSETUP_FAILED
++ exit 90
 ```
