@@ -81,14 +81,13 @@ jobs:
           cd "$GITHUB_WORKSPACE/src"
           repo init -u "$MANIFEST" -b "$BRANCH" --depth=1 --no-clone-bundle
 
-      - name: Trim manifest and switch to mirror
+      - name: Trim manifest (drop what recovery never builds)
         run: |
           cd "$GITHUB_WORKSPACE/src/.repo/manifests"
           cat > trim.xml <<'XMLEOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <manifest>
             <remove-project name="platform/cts" />
-            <remove-project name="platform/test/suite_harness" />
             <remove-project name="platform/test/vts" />
             <remove-project name="platform/test/vts-testcase/hal" />
             <remove-project name="platform/test/vts-testcase/kernel" />
@@ -96,29 +95,115 @@ jobs:
             <remove-project name="platform/test/vts-testcase/performance" />
             <remove-project name="platform/test/vts-testcase/security" />
             <remove-project name="platform/test/vts-testcase/vndk" />
+            <remove-project name="platform/test/vts-testcase/staging" />
             <remove-project name="platform/test/robolectric-extensions" />
             <remove-project name="platform/test/mlts/benchmark" />
             <remove-project name="platform/test/mlts/models" />
+            <remove-project name="platform/test/suite_harness" />
+            <remove-project name="platform/tools/asuite" />
+            <remove-project name="platform/tools/tradefederation/prebuilts" />
+            <remove-project name="platform/tools/external/fat32lib" />
             <remove-project name="platform/developers/build" />
             <remove-project name="platform/developers/demos" />
             <remove-project name="platform/developers/samples/android" />
             <remove-project name="platform/developers/incremental" />
             <remove-project name="platform/prebuilts/vndk/v29" />
             <remove-project name="platform/prebuilts/vndk/v30" />
+            <remove-project name="platform/prebuilts/vndk/v31" />
+            <remove-project name="platform/prebuilts/clang/host/darwin-x86" />
+            <remove-project name="platform/prebuilts/gradle-plugin" />
+            <remove-project name="platform/prebuilts/tools" />
+            <remove-project name="platform/prebuilts/qemu-kernel" />
+            <remove-project name="platform/prebuilts/ndk" />
+            <remove-project name="platform/prebuilts/abi-dumps/ndk" />
+            <remove-project name="platform/prebuilts/abi-dumps/platform" />
+            <remove-project name="platform/prebuilts/abi-dumps/vndk" />
+            <remove-project name="platform/prebuilts/devtools" />
+            <remove-project name="platform/prebuilts/gdb" />
+            <remove-project name="platform/prebuilts/go/darwin-x86" />
+            <remove-project name="platform/prebuilts/python/darwin-x86" />
+            <remove-project name="device/google/atv" />
+            <remove-project name="device/google/barbet" />
+            <remove-project name="device/google/barbet-kernel" />
+            <remove-project name="device/google/barbet-sepolicy" />
+            <remove-project name="device/google/bonito" />
+            <remove-project name="device/google/bonito-kernel" />
+            <remove-project name="device/google/bonito-sepolicy" />
+            <remove-project name="device/google/bramble" />
+            <remove-project name="device/google/bramble-kernel" />
+            <remove-project name="device/google/bramble-sepolicy" />
+            <remove-project name="device/google/coral" />
+            <remove-project name="device/google/coral-kernel" />
+            <remove-project name="device/google/coral-sepolicy" />
+            <remove-project name="device/google/cuttlefish" />
+            <remove-project name="device/google/cuttlefish_kernel" />
+            <remove-project name="device/google/cuttlefish_vmm" />
+            <remove-project name="device/google/felix" />
+            <remove-project name="device/google/felix-kernel" />
+            <remove-project name="device/google/gs101" />
+            <remove-project name="device/google/gs101-sepolicy" />
+            <remove-project name="device/google/gs201" />
+            <remove-project name="device/google/oriole" />
+            <remove-project name="device/google/raviole" />
+            <remove-project name="device/google/raviole-kernel" />
+            <remove-project name="device/google/raviole-sepolicy" />
+            <remove-project name="device/google/sunfish" />
+            <remove-project name="device/google/sunfish-kernel" />
+            <remove-project name="device/google/sunfish-sepolicy" />
+            <remove-project name="device/google/redbull" />
+            <remove-project name="device/google/redbull-kernel" />
+            <remove-project name="device/google/redbull-sepolicy" />
+            <remove-project name="device/google/trout" />
+            <remove-project name="device/google/vr610" />
+            <remove-project name="device/google/accessory/arduino" />
+            <remove-project name="device/google/accessory/htc" />
+            <remove-project name="device/google/contexthub" />
+            <remove-project name="device/google/glasses" />
+            <remove-project name="device/google/wear" />
+            <remove-project name="device/google/kata" />
+            <remove-project name="device/google/akita" />
+            <remove-project name="device/google/lynx" />
+            <remove-project name="device/google/husky" />
+            <remove-project name="device/google/shiba" />
+            <remove-project name="device/generic/goldfish" />
+            <remove-project name="device/generic/goldfish-opengl" />
+            <remove-project name="device/generic/qemu" />
+            <remove-project name="device/generic/x86" />
+            <remove-project name="device/generic/x86_64" />
+            <remove-project name="device/generic/arm64" />
+            <remove-project name="device/generic/armv7-a-neon" />
+            <remove-project name="device/generic/car" />
+            <remove-project name="device/generic/common" />
+            <remove-project name="device/generic/mini-emulator-arm64" />
+            <remove-project name="device/generic/mini-emulator-armv7-a-neon" />
+            <remove-project name="device/generic/mini-emulator-x86" />
+            <remove-project name="device/generic/mini-emulator-x86_64" />
+            <remove-project name="device/generic/vulkan-cereal" />
+            <remove-project name="device/generic/trusty" />
+            <remove-project name="device/generic/uml" />
           </manifest>
           XMLEOF
           sed -i 's#</manifest>#    <include name="trim.xml"/>\n</manifest>#' twrp-default.xml
-          sed -i 's#https://android.googlesource.com#https://mirrors.tuna.tsinghua.edu.cn/git/AOSP#g' default.xml
+          # 不用 tuna：GitHub runner 在美国，跨境到清华镜像反而更慢，走官方 googlesource
           grep -m1 'fetch=' default.xml
-          grep -c 'remove-project' twrp-default.xml
+          echo "trim entries: $(grep -c 'remove-project' trim.xml)"
           tail -3 twrp-default.xml
 
       - name: repo sync
         run: |
           cd "$GITHUB_WORKSPACE/src"
-          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tail -30
+          set -o pipefail
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tee /tmp/sync.log | tail -30
+          rc=${PIPESTATUS[0]}
+          echo "SYNC_RC=$rc"
+          mkdir -p "$GITHUB_WORKSPACE/artifact"
+          cp /tmp/sync.log "$GITHUB_WORKSPACE/artifact/sync.log" 2>/dev/null || true
           df -h /
           du -sh . 2>/dev/null || true
+          ls -d build bootable vendor 2>/dev/null || true
+          # 必须有 envsetup.sh，否则后面必然失败，这里提前暴露
+          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: build/envsetup.sh missing"; exit 92; }
+          exit $rc
 
       - name: Inject m1852 device tree
         run: |
