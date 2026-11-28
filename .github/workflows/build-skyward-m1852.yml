@@ -129,10 +129,22 @@ jobs:
       - name: qcom twrp-common fallback
         run: |
           cd "$GITHUB_WORKSPACE/src"
+          mkdir -p diag
+          echo "== device/qcom ==" > diag/qcom.txt
+          ls -la device/qcom 2>&1 >> diag/qcom.txt || true
+          echo "== is twrp-common a repo? ==" >> diag/qcom.txt
+          git -C device/qcom/twrp-common rev-parse --is-inside-work-tree 2>&1 >> diag/qcom.txt || true
           if [ ! -d device/qcom/twrp-common ]; then
+            echo "cloning twrp-common..." >> diag/qcom.txt
             git clone --depth=1 -b twrp-12.1 \
-              https://github.com/TeamWin/android_device_qcom_twrp-common device/qcom/twrp-common
+              https://github.com/TeamWin/android_device_qcom_twrp-common \
+              device/qcom/twrp-common 2>&1 | tee -a diag/qcom.txt || \
+            git clone --depth=1 \
+              https://github.com/TeamWin/android_device_qcom_twrp-common \
+              device/qcom/twrp-common 2>&1 | tee -a diag/qcom.txt || true
           fi
+          cat diag/qcom.txt
+          echo "STEP_OK"
 
       - name: Build recovery image
         env:
@@ -145,7 +157,12 @@ jobs:
           lunch "$LUNCH_TARGET"
           set -u
           export LC_ALL=C
-          mka recoveryimage -j"$JOBS" 2>&1 | tail -150
+          set -o pipefail
+          mka recoveryimage -j"$JOBS" 2>&1 | tee /tmp/build.log | tail -150
+          rc=${PIPESTATUS[0]:-$?}
+          mkdir -p "$GITHUB_WORKSPACE/artifact"
+          cp /tmp/build.log "$GITHUB_WORKSPACE/artifact/build.log" 2>/dev/null || true
+          exit $rc
 
       - name: Collect image
         if: always()
