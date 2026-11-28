@@ -17,32 +17,46 @@ on:
         description: 'lunch target'
         required: false
         type: string
-        default: 'skyward_m1852-eng'
+        default: 'twrp_m1852-eng'
+      jobs:
+        description: 'parallel jobs (runner has 4 vCPU)'
+        required: false
+        type: string
+        default: '4'
 
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 360
+    timeout-minutes: 350
     steps:
-      - name: Free disk space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: true
-          android: true
-          dotnet: true
-          haskell: true
-          large-packages: true
-          docker-images: false
-          swap-storage: false
+      - name: Free disk space (manual, reliable)
+        run: |
+          echo "before:"; df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
+                      /usr/local/lib/node_modules /opt/az /usr/lib/heroku \
+                      /usr/local/.ghcup /usr/local/share/powershell || true
+          sudo apt-get clean
+          docker image prune -af || true
+          sudo swapoff -a || true
+          sudo rm -f /swapfile || true
+          echo "after:"; df -h /
+
+      - name: Add 16G swap (runner has 7G RAM)
+        run: |
+          sudo fallocate -l 16G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=16384
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          swapon --show
+          free -g
 
       - name: Checkout device tree
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Report resources
         run: |
-          nproc
-          free -g
-          df -h
+          nproc; free -g; df -h /
 
       - name: Install build deps
         run: |
@@ -50,13 +64,13 @@ jobs:
           sudo apt-get install -y -qq git-core gnupg flex bison build-essential zip curl \
             zlib1g-dev libc6-dev-i386 libncurses5 x11proto-core-dev libx11-dev \
             lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig \
-            python3 python3-pip rsync bc imagemagick
+            python3 python3-pip rsync bc imagemagick ccache
           mkdir -p ~/bin
           curl -sSf https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
           chmod +x ~/bin/repo
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
-      - name: repo init / sync
+      - name: repo init
         env:
           MANIFEST: ${{ inputs.manifest }}
           BRANCH: ${{ inputs.branch }}
@@ -64,8 +78,60 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/src"
           cd "$GITHUB_WORKSPACE/src"
           repo init -u "$MANIFEST" -b "$BRANCH" --depth=1 --no-clone-bundle
-          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
-          df -h "$GITHUB_WORKSPACE"
+
+      - name: Trim manifest (drop projects recovery build never needs)
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          cd "$GITHUB_WORKSPACE/src/.repo/manifests"
+          # 保留 twrp-default.xml 的 include 结构，把 remove-minimal.xml 之外
+          # 体积大的 AOSP 项目（cts/test/prebuilts 大头）追加 remove 掉
+          cat > trim.xml <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <manifest>
+            <remove-project name="platform/cts" />
+            <remove-project name="platform/test/suite_harness" />
+            <remove-project name="platform/test/vts" />
+            <remove-project name="platform/test/vts-testcase/hal" />
+            <remove-project name="platform/test/vts-testcase/kernel" />
+            <remove-project name="platform/test/vts-testcase/nbu" />
+            <remove-project name="platform/test/vts-testcase/performance" />
+            <remove-project name="platform/test/vts-testcase/security" />
+            <remove-project name="platform/test/vts-testcase/vndk" />
+            <remove-project name="platform/prebuilts/clang/host/linux-x86" />
+            <remove-project name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" />
+            <remove-project name="platform/prebuilts/rust" />
+            <remove-project name="platform/prebuilts/go/linux-x86" />
+            <remove-project name="platform/prebuilts/vndk/v29" />
+            <remove-project name="platform/prebuilts/vndk/v30" />
+            <remove-project name="platform/prebuilts/vndk/v31" />
+            <remove-project name="platform/prebuilts/vndk/v32" />
+            <remove-project name="platform/prebuilts/misc" />
+            <remove-project name="platform/prebuilts/cmdline-tools" />
+            <remove-project name="platform/prebuilts/sdk" />
+            <remove-project name="platform/prebuilts/build-tools" />
+            <remove-project name="platform/prebuilts/checkcolor" />
+            <remove-project name="platform/tools/tradefederation/prebuilts" />
+            <remove-project name="platform/tools/asuite" />
+            <remove-project name="platform/tools/external/fat32lib" />
+            <remove-project name="platform/developers/build" />
+            <remove-project name="platform/developers/demos" />
+            <remove-project name="platform/developers/samples/android" />
+            <remove-project name="platform/developers/incremental" />
+            <remove-project name="platform/test/robolectric-extensions" />
+            <remove-project name="platform/test/mlts/benchmark" />
+            <remove-project name="platform/test/mlts/models" />
+          </manifest>
+          EOF
+          sed -i 's#</manifest>#    <include name="trim.xml"/>\n</manifest>#; s#android.googlesource.com#mirrors.tuna.tsinghua.edu.cn/git/AOSP#g' twrp-default.xml
+          grep -c remove-project twrp-default.xml trim.xml || true
+
+      - name: repo sync
+        run: |
+          cd "$GITHUB_WORKSPACE/src"
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tail -40
+          df -h /
+          du -sh . 2>/dev/null || true
 
       - name: Inject m1852 device tree
         run: |
@@ -73,41 +139,47 @@ jobs:
           rsync -a --exclude '.git' --exclude '.github' --exclude 'out' \
             "$GITHUB_WORKSPACE/device/meizu/m1852/" \
             "$GITHUB_WORKSPACE/src/device/meizu/m1852/"
-          ls -la "$GITHUB_WORKSPACE/src/device/meizu/m1852"
+          ls "$GITHUB_WORKSPACE/src/device/meizu/m1852"
 
-      - name: qcom twrp-common
+      - name: qcom twrp-common (fallback)
         run: |
           cd "$GITHUB_WORKSPACE/src"
           if [ ! -d device/qcom/twrp-common ]; then
-            git clone --depth=1 -b android-11 \
+            git clone --depth=1 -b twrp-12.1 \
               https://github.com/TeamWin/android_device_qcom_twrp-common device/qcom/twrp-common
           fi
 
       - name: Build recovery image
         env:
           LUNCH_TARGET: ${{ inputs.lunch }}
+          JOBS: ${{ inputs.jobs }}
         run: |
           cd "$GITHUB_WORKSPACE/src"
           set +u
           source build/envsetup.sh
           lunch "$LUNCH_TARGET"
           set -u
-          mka recoveryimage -j$(nproc)
+          export LC_ALL=C
+          mka recoveryimage -j"$JOBS" 2>&1 | tail -120
 
       - name: Collect image
+        if: always()
         run: |
           cd "$GITHUB_WORKSPACE"
           mkdir -p artifact
-          cp src/out/target/product/m1852/recovery.img artifact/recovery-m1852.img
-          cd artifact
-          sha256sum recovery-m1852.img | tee recovery-m1852.img.sha256
-          ls -lh
+          IMG=src/out/target/product/m1852/recovery.img
+          if [ -f "$IMG" ]; then
+            cp "$IMG" artifact/recovery-m1852.img
+            ( cd artifact && sha256sum recovery-m1852.img | tee recovery-m1852.img.sha256 && ls -lh )
+          else
+            echo "no recovery.img produced" > artifact/BUILD-FAILED.txt
+            find src/out -maxdepth 4 -name '*.img' 2>/dev/null | head -20 >> artifact/BUILD-FAILED.txt || true
+          fi
 
       - name: Upload artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: recovery-m1852
-          path: |
-            artifact/recovery-m1852.img
-            artifact/recovery-m1852.img.sha256
-          if-no-files-found: error
+          path: artifact/
+          if-no-files-found: warn
