@@ -30,14 +30,15 @@ jobs:
     timeout-minutes: 350
     steps:
       - name: Free disk space (manual, reliable)
+        timeout-minutes: 8
         run: |
           echo "before:"; df -h /
+          # 只做纯删除，不碰 apt/docker（在这类 runner 上很慢）
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
                       /opt/hostedtoolcache/CodeQL /usr/local/share/boost \
                       /usr/local/lib/node_modules /opt/az /usr/lib/heroku \
-                      /usr/local/.ghcup /usr/local/share/powershell || true
-          sudo apt-get clean
-          docker image prune -af || true
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/local/lib/android /usr/local/share/chromium || true
           sudo swapoff -a || true
           sudo rm -f /swapfile || true
           echo "after:"; df -h /
