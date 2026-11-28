@@ -154,16 +154,22 @@ jobs:
           JOBS: ${{ inputs.jobs }}
         run: |
           cd "$GITHUB_WORKSPACE/src"
+          LOG=/tmp/build.log
+          : > "$LOG"
+          exec >>"$LOG" 2>&1
+          set -x
+          echo "== envsetup =="
           set +u
-          source build/envsetup.sh
-          lunch "$LUNCH_TARGET"
-          set -u
+          source build/envsetup.sh || { echo "ENVSETUP_FAILED"; exit 90; }
+          echo "== lunch $LUNCH_TARGET =="
+          lunch "$LUNCH_TARGET" || { echo "LUNCH_FAILED"; echo "--- available products ---"; ls -d device/*/*/ 2>/dev/null; grep -r "PRODUCT_NAME" device/meizu/m1852/*.mk 2>/dev/null; exit 91; }
+          echo "== mka =="
           export LC_ALL=C
-          set -o pipefail
-          mka recoveryimage -j"$JOBS" 2>&1 | tee /tmp/build.log | tail -150
-          rc=${PIPESTATUS[0]:-$?}
-          mkdir -p "$GITHUB_WORKSPACE/artifact"
-          cp /tmp/build.log "$GITHUB_WORKSPACE/artifact/build.log" 2>/dev/null || true
+          mka recoveryimage -j"$JOBS"
+          rc=$?
+          echo "MKA_RC=$rc"
+          echo "== out dir =="
+          ls -la out/target/product/m1852/ 2>/dev/null | head -30
           exit $rc
 
       - name: Collect image
