@@ -1,0 +1,113 @@
+name: Build TWRP recovery for Meizu X8 (m1852)
+
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: 'Recovery manifest git URL'
+        required: false
+        type: string
+        default: 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git'
+      branch:
+        description: 'Manifest branch'
+        required: false
+        type: string
+        default: 'twrp-12.1'
+      lunch:
+        description: 'lunch target'
+        required: false
+        type: string
+        default: 'skyward_m1852-eng'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: false
+          swap-storage: false
+
+      - name: Checkout device tree
+        uses: actions/checkout@v4
+
+      - name: Report resources
+        run: |
+          nproc
+          free -g
+          df -h
+
+      - name: Install build deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git-core gnupg flex bison build-essential zip curl \
+            zlib1g-dev libc6-dev-i386 libncurses5 x11proto-core-dev libx11-dev \
+            lib32z1-dev libgl1-mesa-dev libxml2-utils xsltproc unzip fontconfig \
+            python3 python3-pip rsync bc imagemagick
+          mkdir -p ~/bin
+          curl -sSf https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+          chmod +x ~/bin/repo
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: repo init / sync
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/src"
+          cd "$GITHUB_WORKSPACE/src"
+          repo init -u "$MANIFEST" -b "$BRANCH" --depth=1 --no-clone-bundle
+          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
+          df -h "$GITHUB_WORKSPACE"
+
+      - name: Inject m1852 device tree
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/src/device/meizu"
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'out' \
+            "$GITHUB_WORKSPACE/device/meizu/m1852/" \
+            "$GITHUB_WORKSPACE/src/device/meizu/m1852/"
+          ls -la "$GITHUB_WORKSPACE/src/device/meizu/m1852"
+
+      - name: qcom twrp-common
+        run: |
+          cd "$GITHUB_WORKSPACE/src"
+          if [ ! -d device/qcom/twrp-common ]; then
+            git clone --depth=1 -b android-11 \
+              https://github.com/TeamWin/android_device_qcom_twrp-common device/qcom/twrp-common
+          fi
+
+      - name: Build recovery image
+        env:
+          LUNCH_TARGET: ${{ inputs.lunch }}
+        run: |
+          cd "$GITHUB_WORKSPACE/src"
+          set +u
+          source build/envsetup.sh
+          lunch "$LUNCH_TARGET"
+          set -u
+          mka recoveryimage -j$(nproc)
+
+      - name: Collect image
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p artifact
+          cp src/out/target/product/m1852/recovery.img artifact/recovery-m1852.img
+          cd artifact
+          sha256sum recovery-m1852.img | tee recovery-m1852.img.sha256
+          ls -lh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-m1852
+          path: |
+            artifact/recovery-m1852.img
+            artifact/recovery-m1852.img.sha256
+          if-no-files-found: error
