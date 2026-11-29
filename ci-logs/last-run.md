@@ -1,4 +1,4 @@
-# run 46208344490 — 2026-11-29T00:58:12Z
+# run 46209274380 — 2026-11-29T01:09:07Z
 
 ## resources
 4
@@ -6,11 +6,11 @@
 Mem:              15           0           2           0          12          14
 Swap:             15           0          15
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/root       146G   80G   66G  55% /
+/dev/root       146G   83G   63G  58% /
 
 ## build.log last 60 lines
 ```
-[ 77% 187/241] compile out/soong/.bootstrap/soong-llvm/pkg/android/soong/external/llvm.a
+[ 77% 187/241] compile out/soong/.bootstrap/soong-filesystem/test/test.a
 [ 78% 188/241] link out/soong/.bootstrap/soong-java/test/test
 [ 78% 189/241] link out/soong/.bootstrap/soong-filesystem/test/test
 [ 78% 190/241] compile out/soong/.bootstrap/soong-rust/test/android/soong/rust.a
@@ -38,20 +38,20 @@ Filesystem      Size  Used Avail Use% Mounted on
 [ 87% 212/241] link out/soong/.bootstrap/gki-soong-rules/test/test
 [ 88% 213/241] test android/soong/gki
 [ 88% 214/241] compile out/soong/.bootstrap/gki-soong-rules/pkg/android/soong/gki.a
-[ 89% 215/241] compile out/soong/.bootstrap/soong-art/pkg/android/soong/art.a
-[ 89% 216/241] compile out/soong/.bootstrap/soong-bp2build/test/android/soong/bp2build.a
-[ 90% 217/241] compile out/soong/.bootstrap/soong-bp2build/test/test.a
-[ 90% 218/241] test android/soong/cc
-[ 90% 219/241] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
-[ 91% 220/241] link out/soong/.bootstrap/soong-bp2build/test/test
-[ 91% 221/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
-[ 92% 222/241] test android/soong/bp2build
-[ 92% 223/241] compile out/soong/.bootstrap/soong-sdk/test/test.a
+[ 89% 215/241] test android/soong/cc
+[ 89% 216/241] compile out/soong/.bootstrap/soong-art/pkg/android/soong/art.a
+[ 90% 217/241] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
+[ 90% 218/241] compile out/soong/.bootstrap/soong-bp2build/test/android/soong/bp2build.a
+[ 90% 219/241] compile out/soong/.bootstrap/soong-bp2build/test/test.a
+[ 91% 220/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 91% 221/241] compile out/soong/.bootstrap/soong-sdk/test/test.a
+[ 92% 222/241] link out/soong/.bootstrap/soong-bp2build/test/test
+[ 92% 223/241] test android/soong/bp2build
 [ 92% 224/241] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
-[ 93% 225/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
-[ 93% 226/241] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
-[ 94% 227/241] compile out/soong/.bootstrap/soong-sysprop/test/test.a
-[ 94% 228/241] link out/soong/.bootstrap/soong-sdk/test/test
+[ 93% 225/241] link out/soong/.bootstrap/soong-sdk/test/test
+[ 93% 226/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 94% 227/241] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
+[ 94% 228/241] compile out/soong/.bootstrap/soong-sysprop/test/test.a
 [ 95% 229/241] link out/soong/.bootstrap/soong-sysprop/test/test
 [ 95% 230/241] test android/soong/sysprop
 [ 95% 231/241] compile out/soong/.bootstrap/soong-sysprop/pkg/android/soong/sysprop.a
@@ -59,25 +59,25 @@ Filesystem      Size  Used Avail Use% Mounted on
 [ 96% 233/241] compile out/soong/.bootstrap/soong-vold_defaults/pkg/system/vold.a
 [ 97% 234/241] compile out/soong/.bootstrap/xsdc-soong-rules/pkg/android/soong/xsdc.a
 [ 97% 235/241] compile out/soong/.bootstrap/soong_build/obj/soong_build.a
-[ 97% 236/241] link out/soong/.bootstrap/soong_build/obj/a.out
-[ 98% 237/241] cp out/soong/.bootstrap/bin/soong_build
-[ 98% 238/241] test android/soong/aidl
+[ 97% 236/241] test android/soong/aidl
+[ 98% 237/241] link out/soong/.bootstrap/soong_build/obj/a.out
+[ 98% 238/241] cp out/soong/.bootstrap/bin/soong_build
 [ 99% 239/241] out/soong/.bootstrap/bin/soong_build out/soong/build.ninja
 FAILED: out/soong/build.ninja
 cd "$(dirname "out/soong/.bootstrap/bin/soong_build")" && BUILDER="$PWD/$(basename "out/soong/.bootstrap/bin/soong_build")" && cd / && env -i "$BUILDER"     --top "$TOP"     --out "out/soong"     -n "out"     -d "out/soong/build.ninja.d"     -t -l out/.module_paths/Android.bp.list -globFile out/soong/.bootstrap/build-globs.ninja -o out/soong/build.ninja --available_env out/soong/soong.environment.available --used_env out/soong/soong.environment.used Android.bp
-error: packages/modules/IPsec/tests/cts/Android.bp:19:1: "CtsIkeTestCases" depends on undefined module "cts_defaults"
-[ 99% 240/241] test android/soong/apex
-[100% 241/241] test android/soong/sdk
+error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
+[ 99% 240/241] test android/soong/sdk
+[100% 241/241] test android/soong/apex
 ninja: build stopped: subcommand failed.
-00:58:11 soong bootstrap failed with: exit status 1
+01:09:07 soong bootstrap failed with: exit status 1
 ```
 
 ## error lines (first 60)
 ```
 966:FAILED: out/soong/build.ninja
-968:error: packages/modules/IPsec/tests/cts/Android.bp:19:1: "CtsIkeTestCases" depends on undefined module "cts_defaults"
+968:error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
 971:ninja: build stopped: subcommand failed.
-972:00:58:11 soong bootstrap failed with: exit status 1
+972:01:09:07 soong bootstrap failed with: exit status 1
 ```
 
 ## context around first error
@@ -87,20 +87,20 @@ ninja: build stopped: subcommand failed.
 [ 87% 212/241] link out/soong/.bootstrap/gki-soong-rules/test/test
 [ 88% 213/241] test android/soong/gki
 [ 88% 214/241] compile out/soong/.bootstrap/gki-soong-rules/pkg/android/soong/gki.a
-[ 89% 215/241] compile out/soong/.bootstrap/soong-art/pkg/android/soong/art.a
-[ 89% 216/241] compile out/soong/.bootstrap/soong-bp2build/test/android/soong/bp2build.a
-[ 90% 217/241] compile out/soong/.bootstrap/soong-bp2build/test/test.a
-[ 90% 218/241] test android/soong/cc
-[ 90% 219/241] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
-[ 91% 220/241] link out/soong/.bootstrap/soong-bp2build/test/test
-[ 91% 221/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
-[ 92% 222/241] test android/soong/bp2build
-[ 92% 223/241] compile out/soong/.bootstrap/soong-sdk/test/test.a
+[ 89% 215/241] test android/soong/cc
+[ 89% 216/241] compile out/soong/.bootstrap/soong-art/pkg/android/soong/art.a
+[ 90% 217/241] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
+[ 90% 218/241] compile out/soong/.bootstrap/soong-bp2build/test/android/soong/bp2build.a
+[ 90% 219/241] compile out/soong/.bootstrap/soong-bp2build/test/test.a
+[ 91% 220/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 91% 221/241] compile out/soong/.bootstrap/soong-sdk/test/test.a
+[ 92% 222/241] link out/soong/.bootstrap/soong-bp2build/test/test
+[ 92% 223/241] test android/soong/bp2build
 [ 92% 224/241] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
-[ 93% 225/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
-[ 93% 226/241] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
-[ 94% 227/241] compile out/soong/.bootstrap/soong-sysprop/test/test.a
-[ 94% 228/241] link out/soong/.bootstrap/soong-sdk/test/test
+[ 93% 225/241] link out/soong/.bootstrap/soong-sdk/test/test
+[ 93% 226/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 94% 227/241] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
+[ 94% 228/241] compile out/soong/.bootstrap/soong-sysprop/test/test.a
 [ 95% 229/241] link out/soong/.bootstrap/soong-sysprop/test/test
 [ 95% 230/241] test android/soong/sysprop
 [ 95% 231/241] compile out/soong/.bootstrap/soong-sysprop/pkg/android/soong/sysprop.a
@@ -108,24 +108,24 @@ ninja: build stopped: subcommand failed.
 [ 96% 233/241] compile out/soong/.bootstrap/soong-vold_defaults/pkg/system/vold.a
 [ 97% 234/241] compile out/soong/.bootstrap/xsdc-soong-rules/pkg/android/soong/xsdc.a
 [ 97% 235/241] compile out/soong/.bootstrap/soong_build/obj/soong_build.a
-[ 97% 236/241] link out/soong/.bootstrap/soong_build/obj/a.out
-[ 98% 237/241] cp out/soong/.bootstrap/bin/soong_build
-[ 98% 238/241] test android/soong/aidl
+[ 97% 236/241] test android/soong/aidl
+[ 98% 237/241] link out/soong/.bootstrap/soong_build/obj/a.out
+[ 98% 238/241] cp out/soong/.bootstrap/bin/soong_build
 [ 99% 239/241] out/soong/.bootstrap/bin/soong_build out/soong/build.ninja
 FAILED: out/soong/build.ninja
 cd "$(dirname "out/soong/.bootstrap/bin/soong_build")" && BUILDER="$PWD/$(basename "out/soong/.bootstrap/bin/soong_build")" && cd / && env -i "$BUILDER"     --top "$TOP"     --out "out/soong"     -n "out"     -d "out/soong/build.ninja.d"     -t -l out/.module_paths/Android.bp.list -globFile out/soong/.bootstrap/build-globs.ninja -o out/soong/build.ninja --available_env out/soong/soong.environment.available --used_env out/soong/soong.environment.used Android.bp
-error: packages/modules/IPsec/tests/cts/Android.bp:19:1: "CtsIkeTestCases" depends on undefined module "cts_defaults"
-[ 99% 240/241] test android/soong/apex
-[100% 241/241] test android/soong/sdk
+error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
+[ 99% 240/241] test android/soong/sdk
+[100% 241/241] test android/soong/apex
 ninja: build stopped: subcommand failed.
-00:58:11 soong bootstrap failed with: exit status 1
+01:09:07 soong bootstrap failed with: exit status 1
 ```
 
 ## artifact dir
 ```
 total 16
-drwxr-xr-x 2 runner runner 4096 Nov 29 00:58 .
-drwxr-xr-x 8 runner runner 4096 Nov 29 00:56 ..
--rw-r--r-- 1 runner runner   25 Nov 29 00:58 BUILD-FAILED.txt
--rw-r--r-- 1 runner runner   62 Nov 29 00:56 sync.log
+drwxr-xr-x 2 runner runner 4096 Nov 29 01:09 .
+drwxr-xr-x 8 runner runner 4096 Nov 29 01:07 ..
+-rw-r--r-- 1 runner runner   25 Nov 29 01:09 BUILD-FAILED.txt
+-rw-r--r-- 1 runner runner   62 Nov 29 01:07 sync.log
 ```
