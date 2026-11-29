@@ -95,19 +95,35 @@ jobs:
           echo 'TWRP minimal manifest already removes 828 projects; no extra trim needed'
 
       - name: repo sync
+        timeout-minutes: 150
         run: |
           cd "$GITHUB_WORKSPACE/src"
           set -o pipefail
-          repo sync -c -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tee /tmp/sync.log | tail -30
-          rc=${PIPESTATUS[0]}
-          echo "SYNC_RC=$rc"
+          # -c 会只拉 manifest 当前分支，某些项目会漏；去掉并显式指定
+          for attempt in 1 2 3; do
+            echo "=== sync attempt $attempt ==="
+            repo sync -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tee /tmp/sync.log | tail -20
+            rc=${PIPESTATUS[0]}
+            echo "SYNC_RC=$rc"
+            [ "$rc" = "0" ] && break
+            sleep 10
+          done
           mkdir -p "$GITHUB_WORKSPACE/artifact"
           cp /tmp/sync.log "$GITHUB_WORKSPACE/artifact/sync.log" 2>/dev/null || true
-          df -h /
+          echo "=== tree size ==="
           du -sh . 2>/dev/null || true
-          ls -d build bootable vendor 2>/dev/null || true
-          # 必须有 envsetup.sh，否则后面必然失败，这里提前暴露
-          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: build/envsetup.sh missing"; exit 92; }
+          echo "=== project count (checked out) ==="
+          wc -l .repo/project.list 2>/dev/null || true
+          echo "=== missing projects ==="
+          repo status 2>&1 | grep -c 'missing' || true
+          df -h /
+          ls -d build bootable vendor system external prebuilts 2>/dev/null || true
+          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: no build/envsetup.sh"; exit 92; }
+          test -f build/soong/soong_ui.bash || { echo "SYNC_INCOMPLETE: no soong_ui.bash"; exit 93; }
+          # 源码树正常应在 15G 以上，太小说明没拉全
+          sz=$(du -sm . 2>/dev/null | cut -f1)
+          echo "TREE_MB=$sz"
+          [ "${sz:-0}" -lt 12000 ] && { echo "SYNC_TOO_SMALL: ${sz}MB"; exit 94; }
           exit $rc
 
       - name: Inject m1852 device tree
@@ -181,25 +197,40 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE"
           mkdir -p ci-logs
+          # 完整 build.log 单独放，便于外部精确取失败点
+          if [ -f /tmp/build.log ]; then
+            tail -c 300000 /tmp/build.log > ci-logs/build.log
+            # 错误行摘出来
+            grep -inE 'error:|failed|FAILED|ninja: build stopped|cannot|No rule|fatal' /tmp/build.log \
+              | grep -viE 'Werror|error_|error\.h|_error' | head -120 > ci-logs/errors.txt || true
+            # 关键上下文：第一个 error 前后各 25 行
+            first=$(grep -inE 'error:|failed|FAILED|ninja: build stopped' /tmp/build.log \
+                    | grep -viE 'Werror|error_|error\.h' | head -1 | cut -d: -f1)
+            if [ -n "$first" ]; then
+              s=$(( first > 30 ? first - 30 : 1 ))
+              e=$(( first + 30 ))
+              sed -n "${s},${e}p" /tmp/build.log > ci-logs/context.txt
+            fi
+          fi
           {
             echo "# run ${{ github.run_id }} — $(date -u +%FT%TZ)"
             echo
             echo '## resources'
             nproc; free -g; df -h / 2>/dev/null || true
             echo
-            echo '## sync.log tail (last 120 lines)'
+            echo '## build.log last 60 lines'
             echo '```'
-            tail -120 /tmp/sync.log 2>/dev/null || echo '(no sync.log)'
-            echo '```'
-            echo
-            echo '## sync.log: error lines'
-            echo '```'
-            grep -iE 'error|fatal|failed|cannot|denied|timeout' /tmp/sync.log 2>/dev/null | head -60 || echo '(none)'
+            tail -60 /tmp/build.log 2>/dev/null || echo '(no build.log)'
             echo '```'
             echo
-            echo '## build.log tail'
+            echo '## error lines (first 60)'
             echo '```'
-            tail -200 /tmp/build.log 2>/dev/null || echo '(no build.log)'
+            head -60 ci-logs/errors.txt 2>/dev/null || echo '(none)'
+            echo '```'
+            echo
+            echo '## context around first error'
+            echo '```'
+            cat ci-logs/context.txt 2>/dev/null || echo '(none)'
             echo '```'
             echo
             echo '## artifact dir'
