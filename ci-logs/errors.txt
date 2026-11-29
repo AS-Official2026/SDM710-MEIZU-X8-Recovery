@@ -1,6 +1,6 @@
 966:FAILED: out/soong/build.ninja
-968:error: packages/modules/NeuralNetworks/Android.bp:64:1: module "neuralnetworks_defaults" already defined
-970:error: packages/modules/NeuralNetworks/runtime/Android.bp:78:1: module "libneuralnetworks_defaults" already defined
-972:error: packages/modules/NeuralNetworks/common/Android.bp:393:1: module "neuralnetworks_utils_defaults" already defined
-976:ninja: build stopped: subcommand failed.
-977:01:42:24 soong bootstrap failed with: exit status 1
+968:error: external/grpc-grpc-java/netty/shaded/Android.bp:31:1: "grpc-java-netty-shaded" depends on undefined module "grpc-netty-shaded-1.16.1-jar"
+970:error: external/grpc-grpc-java/context/Android.bp:26:1: "grpc-java-context" depends on undefined module "guava"
+971:error: external/grpc-grpc-java/context/Android.bp:26:1: "grpc-java-context" depends on undefined module "jsr305"
+974:ninja: build stopped: subcommand failed.
+975:01:54:00 soong bootstrap failed with: exit status 1
