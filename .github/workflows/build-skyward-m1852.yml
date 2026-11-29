@@ -3,16 +3,6 @@ name: Build TWRP recovery for Meizu X8 (m1852)
 on:
   workflow_dispatch:
     inputs:
-      manifest:
-        description: 'Recovery manifest git URL'
-        required: false
-        type: string
-        default: 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git'
-      branch:
-        description: 'Manifest branch'
-        required: false
-        type: string
-        default: 'twrp-12.1'
       lunch:
         description: 'lunch target'
         required: false
@@ -22,7 +12,7 @@ on:
         description: 'parallel jobs'
         required: false
         type: string
-        default: '4'
+        default: '6'
 
 jobs:
   build:
@@ -46,7 +36,7 @@ jobs:
 
       - name: Add swap
         run: |
-          sudo fallocate -l 16G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=16384
+          sudo fallocate -l 24G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=24576
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
@@ -72,109 +62,40 @@ jobs:
           chmod +x ~/bin/repo
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
-      - name: repo init
-        env:
-          MANIFEST: ${{ inputs.manifest }}
-          BRANCH: ${{ inputs.branch }}
+      - name: repo init (full AOSP + TWRP overlay)
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/src"
-          cd "$GITHUB_WORKSPACE/src"
-          repo init -u "$MANIFEST" -b "$BRANCH" --depth=1 --no-clone-bundle
+          set -e
+          cd "$GITHUB_WORKSPACE"
+          rm -rf src
+          mkdir -p src
+          cd src
+          repo init -u https://android.googlesource.com/platform/manifest \
+            -b android-12.1.0_r27 --depth=1 --no-clone-bundle 2>&1 | tail -4
+          mkdir -p .repo/local_manifests
+          cp "$GITHUB_WORKSPACE/ci/twrp-overlay.xml" .repo/local_manifests/twrp.xml
+          echo "AOSP projects   : $(grep -c '<project ' .repo/manifests/default.xml)"
+          echo "overlay projects: $(grep -c '<project ' .repo/local_manifests/twrp.xml)"
 
-      - name: Check manifest (report only, no extra trimming)
-        run: |
-          cd "$GITHUB_WORKSPACE/src/.repo/manifests"
-          echo "== default.xml projects =="
-          grep -c '<project ' default.xml
-          echo "== remove-minimal.xml removes =="
-          grep -c '<remove-project ' remove-minimal.xml
-          echo "== twrp-default.xml adds =="
-          grep -c '<project ' twrp-default.xml
-          echo "== remote fetch =="
-          grep -m1 'fetch=' default.xml
-          echo 'TWRP minimal manifest already removes 828 projects; no extra trim needed'
-
-      - name: Restore modules repos removed by remove-minimal (defaults providers)
-        run: |
-          cd "$GITHUB_WORKSPACE/src/.repo/manifests"
-          # remove-minimal.xml 删了 828 个项目，其中若干仓库（NeuralNetworks、
-          # cts、vts-testcase/fuzz、oss-fuzz 等）仍被 hardware/interfaces、
-          # packages/modules/Connectivity 的测试模块引用，soong 生成
-          # build.ninja 时报 "depends on undefined module"。
-          # 这里把这些 defaults 提供者恢复回来（不参与最终产物构建）。
-          cat > restore.xml <<'XMLEOF'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <manifest>
-            <project path="cts" name="platform/cts" groups="cts,pdk" />
-            <project path="test/vts-testcase/fuzz" name="platform/test/vts-testcase/fuzz" groups="pdk,tests" />
-            <project path="external/oss-fuzz" name="platform/external/oss-fuzz" groups="pdk" />
-            <project path="packages/modules/NeuralNetworks" name="platform/packages/modules/NeuralNetworks" groups="pdk" />
-          </manifest>
-          XMLEOF
-          sed -i 's#</manifest>#    <include name="restore.xml"/>\n</manifest>#' twrp-default.xml
-          echo "restore.xml projects: $(grep -c '<project ' restore.xml)"
-          tail -6 twrp-default.xml
-      - name: repo sync
-        timeout-minutes: 150
+      - name: repo sync (full AOSP + TWRP overlay)
+        timeout-minutes: 200
         run: |
           cd "$GITHUB_WORKSPACE/src"
           set -o pipefail
-          # -c 会只拉 manifest 当前分支，某些项目会漏；去掉并显式指定
           for attempt in 1 2 3; do
             echo "=== sync attempt $attempt ==="
-            repo sync -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tee /tmp/sync.log | tail -20
+            repo sync -j6 --force-sync --no-clone-bundle --no-tags 2>&1 | tee /tmp/sync.log | tail -15
             rc=${PIPESTATUS[0]}
             echo "SYNC_RC=$rc"
             [ "$rc" = "0" ] && break
-            sleep 10
+            sleep 15
           done
-          mkdir -p "$GITHUB_WORKSPACE/artifact"
-          cp /tmp/sync.log "$GITHUB_WORKSPACE/artifact/sync.log" 2>/dev/null || true
-          echo "=== tree size ==="
-          du -sh . 2>/dev/null || true
-          echo "=== project count (checked out) ==="
-          wc -l .repo/project.list 2>/dev/null || true
-          echo "=== missing projects ==="
-          repo status 2>&1 | grep -c 'missing' || true
+          echo "=== size ==="; du -sh . 2>/dev/null || true
           df -h /
-          ls -d build bootable vendor system external prebuilts 2>/dev/null || true
-          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: no build/envsetup.sh"; exit 92; }
-          test -f build/soong/soong_ui.bash || { echo "SYNC_INCOMPLETE: no soong_ui.bash"; exit 93; }
-          # 源码树正常应在 15G 以上，太小说明没拉全
-          sz=$(du -sm . 2>/dev/null | cut -f1)
-          echo "TREE_MB=$sz"
-          [ "${sz:-0}" -lt 12000 ] && { echo "SYNC_TOO_SMALL: ${sz}MB"; exit 94; }
+          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: no envsetup.sh"; exit 92; }
+          sz=$(du -sm . 2>/dev/null | cut -f1); echo "TREE_MB=$sz"
+          [ "${sz:-0}" -lt 20000 ] && { echo "SYNC_TOO_SMALL: ${sz}MB"; exit 94; }
           exit $rc
 
-      - name: Stub only still-missing defaults modules
-        run: |
-          cd "$GITHUB_WORKSPACE/src"
-          # 已恢复 platform/cts、test/vts-testcase/fuzz、NeuralNetworks，
-          # 它们自己定义了 cts_defaults / vts_proto_fuzzer_default /
-          # neuralnetworks_* defaults。这里只补「确定不存在」的少量模块，
-          # 避免再次出现 "already defined"。
-          mkdir -p vendor/m1852-defaults
-          cat > vendor/m1852-defaults/Android.bp <<'BPEOF'
-          package {
-              default_applicable_licenses: ["Android-Apache-2.0"],
-          }
-
-          cc_defaults {
-              name: "libnetworkstackutilsjni_deps",
-          }
-          cc_defaults {
-              name: "libnetworkstackutilsjni_flags",
-          }
-          cc_defaults {
-              name: "framework-connectivity-t-defaults",
-          }
-          BPEOF
-          cat > vendor/m1852-defaults/Android.mk <<'MKEOF'
-          LOCAL_PATH := $(call my-dir)
-          include $(CLEAR_VARS)
-          MKEOF
-          ls vendor/m1852-defaults/
-          grep 'name:' vendor/m1852-defaults/Android.bp
       - name: Inject m1852 device tree
         run: |
           mkdir -p "$GITHUB_WORKSPACE/src/device/meizu"
@@ -182,26 +103,6 @@ jobs:
             "$GITHUB_WORKSPACE/device/meizu/m1852/" \
             "$GITHUB_WORKSPACE/src/device/meizu/m1852/"
           ls "$GITHUB_WORKSPACE/src/device/meizu/m1852"
-
-      - name: qcom twrp-common fallback
-        run: |
-          cd "$GITHUB_WORKSPACE/src"
-          mkdir -p diag
-          echo "== device/qcom ==" > diag/qcom.txt
-          ls -la device/qcom 2>&1 >> diag/qcom.txt || true
-          echo "== is twrp-common a repo? ==" >> diag/qcom.txt
-          git -C device/qcom/twrp-common rev-parse --is-inside-work-tree 2>&1 >> diag/qcom.txt || true
-          if [ ! -d device/qcom/twrp-common ]; then
-            echo "cloning twrp-common..." >> diag/qcom.txt
-            git clone --depth=1 -b twrp-12.1 \
-              https://github.com/TeamWin/android_device_qcom_twrp-common \
-              device/qcom/twrp-common 2>&1 | tee -a diag/qcom.txt || \
-            git clone --depth=1 \
-              https://github.com/TeamWin/android_device_qcom_twrp-common \
-              device/qcom/twrp-common 2>&1 | tee -a diag/qcom.txt || true
-          fi
-          cat diag/qcom.txt
-          echo "STEP_OK"
 
       - name: Build recovery image
         env:
@@ -217,7 +118,11 @@ jobs:
           set +u
           source build/envsetup.sh || { echo "ENVSETUP_FAILED"; exit 90; }
           echo "== lunch $LUNCH_TARGET =="
-          lunch "$LUNCH_TARGET" || { echo "LUNCH_FAILED"; echo "--- available products ---"; ls -d device/*/*/ 2>/dev/null; grep -r "PRODUCT_NAME" device/meizu/m1852/*.mk 2>/dev/null; exit 91; }
+          lunch "$LUNCH_TARGET" || {
+            echo "LUNCH_FAILED"
+            echo "--- device dirs ---"; ls -d device/*/*/ 2>/dev/null | head
+            exit 91
+          }
           echo "== mka =="
           export LC_ALL=C
           mka recoveryimage -j"$JOBS"
@@ -241,23 +146,19 @@ jobs:
             find src/out -maxdepth 5 -name '*.img' 2>/dev/null | head -20 >> artifact/BUILD-FAILED.txt || true
           fi
 
-      - name: Publish log to repo (so it is readable without artifact perms)
+      - name: Publish log to repo
         if: always()
         run: |
           cd "$GITHUB_WORKSPACE"
           mkdir -p ci-logs
-          # 完整 build.log 单独放，便于外部精确取失败点
           if [ -f /tmp/build.log ]; then
             tail -c 300000 /tmp/build.log > ci-logs/build.log
-            # 错误行摘出来
             grep -inE 'error:|failed|FAILED|ninja: build stopped|cannot|No rule|fatal' /tmp/build.log \
               | grep -viE 'Werror|error_|error\.h|_error' | head -120 > ci-logs/errors.txt || true
-            # 关键上下文：第一个 error 前后各 25 行
             first=$(grep -inE 'error:|failed|FAILED|ninja: build stopped' /tmp/build.log \
                     | grep -viE 'Werror|error_|error\.h' | head -1 | cut -d: -f1)
             if [ -n "$first" ]; then
-              s=$(( first > 30 ? first - 30 : 1 ))
-              e=$(( first + 30 ))
+              s=$(( first > 30 ? first - 30 : 1 )); e=$(( first + 30 ))
               sed -n "${s},${e}p" /tmp/build.log > ci-logs/context.txt
             fi
           fi
@@ -272,19 +173,14 @@ jobs:
             tail -60 /tmp/build.log 2>/dev/null || echo '(no build.log)'
             echo '```'
             echo
-            echo '## error lines (first 60)'
+            echo '## error lines'
             echo '```'
-            head -60 ci-logs/errors.txt 2>/dev/null || echo '(none)'
+            head -40 ci-logs/errors.txt 2>/dev/null || echo '(none)'
             echo '```'
             echo
-            echo '## context around first error'
+            echo '## context'
             echo '```'
             cat ci-logs/context.txt 2>/dev/null || echo '(none)'
-            echo '```'
-            echo
-            echo '## artifact dir'
-            echo '```'
-            ls -la artifact 2>/dev/null | head -30 || echo '(none)'
             echo '```'
           } > ci-logs/last-run.md
           git config user.name  "ci-bot"
