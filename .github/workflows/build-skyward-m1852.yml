@@ -148,6 +148,46 @@ jobs:
           [ "${sz:-0}" -lt 12000 ] && { echo "SYNC_TOO_SMALL: ${sz}MB"; exit 94; }
           exit $rc
 
+      - name: Inject stub defaults for modules removed by remove-minimal.xml
+        run: |
+          cd "$GITHUB_WORKSPACE/src"
+          # remove-minimal.xml 删了 packages/modules/NeuralNetworks 等仓库，
+          # 但 neuralnetworks 的 HAL 服务仍引用它们定义的 defaults，soong 在
+          # 生成 build.ninja 时报 "depends on undefined module"。
+          # 注意：cts_defaults / vts_proto_fuzzer_default 已由恢复的
+          # platform/cts 与 vts-testcase/fuzz 提供，这里不能再定义（会重复）。
+          mkdir -p vendor/m1852-defaults
+          cat > vendor/m1852-defaults/Android.bp <<'BPEOF'
+          package {
+              default_applicable_licenses: ["Android-Apache-2.0"],
+          }
+
+          cc_defaults {
+              name: "neuralnetworks_utils_defaults",
+          }
+          cc_defaults {
+              name: "neuralnetworks_defaults",
+          }
+          cc_defaults {
+              name: "neuralnetworks_hal_defaults",
+          }
+          cc_defaults {
+              name: "libneuralnetworks_defaults",
+          }
+          cc_defaults {
+              name: "libneuralnetworks_generated_defaults",
+          }
+          cc_defaults {
+              name: "neuralnetworks_types_defaults",
+          }
+          BPEOF
+          cat > vendor/m1852-defaults/Android.mk <<'MKEOF'
+          LOCAL_PATH := $(call my-dir)
+          include $(CLEAR_VARS)
+          MKEOF
+          ls vendor/m1852-defaults/
+          echo "--- defined ---"
+          grep 'name:' vendor/m1852-defaults/Android.bp
       - name: Inject m1852 device tree
         run: |
           mkdir -p "$GITHUB_WORKSPACE/src/device/meizu"
