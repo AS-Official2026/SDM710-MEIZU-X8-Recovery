@@ -1,18 +1,4 @@
 966:FAILED: out/soong/build.ninja
-968:error: hardware/interfaces/tests/bar/1.0/Android.bp:12:1: "android.hardware.tests.bar@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-969:error: hardware/interfaces/broadcastradio/2.0/Android.bp:12:1: "android.hardware.broadcastradio@2.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-970:error: hardware/interfaces/wifi/supplicant/1.1/Android.bp:12:1: "android.hardware.wifi.supplicant@1.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-971:error: system/tools/hidl/test/vendor/1.1/Android.bp:12:1: "hidl.tests.vendor@1.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-972:error: hardware/interfaces/weaver/1.0/Android.bp:12:1: "android.hardware.weaver@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-973:error: hardware/interfaces/drm/1.2/Android.bp:12:1: "android.hardware.drm@1.2-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-974:error: hardware/interfaces/input/common/1.0/Android.bp:12:1: "android.hardware.input.common@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-975:error: hardware/interfaces/gnss/2.1/Android.bp:12:1: "android.hardware.gnss@2.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-976:error: hardware/interfaces/wifi/supplicant/1.0/Android.bp:12:1: "android.hardware.wifi.supplicant@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-977:error: system/libhidl/transport/safe_union/1.0/Android.bp:12:1: "android.hidl.safe_union@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-978:error: hardware/interfaces/nfc/1.2/Android.bp:12:1: "android.hardware.nfc@1.2-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-979:error: hardware/interfaces/biometrics/fingerprint/2.1/Android.bp:12:1: "android.hardware.biometrics.fingerprint@2.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-980:error: hardware/interfaces/vibrator/1.3/Android.bp:12:1: "android.hardware.vibrator@1.3-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-981:error: vendor/qcom/opensource/interfaces/wifi/hostapd/1.0/Android.bp:3:1: "vendor.qti.hardware.wifi.hostapd@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-982:error: hardware/interfaces/bluetooth/a2dp/1.0/Android.bp:12:1: "android.hardware.bluetooth.a2dp@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-985:ninja: build stopped: subcommand failed.
-986:00:41:26 soong bootstrap failed with: exit status 1
+968:error: packages/modules/IPsec/tests/cts/Android.bp:19:1: "CtsIkeTestCases" depends on undefined module "cts_defaults"
+971:ninja: build stopped: subcommand failed.
+972:00:58:11 soong bootstrap failed with: exit status 1

@@ -9,8 +9,8 @@
 [ 90% 218/241] test android/soong/cc
 [ 90% 219/241] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
 [ 91% 220/241] link out/soong/.bootstrap/soong-bp2build/test/test
-[ 91% 221/241] test android/soong/bp2build
-[ 92% 222/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 91% 221/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 92% 222/241] test android/soong/bp2build
 [ 92% 223/241] compile out/soong/.bootstrap/soong-sdk/test/test.a
 [ 92% 224/241] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
 [ 93% 225/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
@@ -30,22 +30,8 @@
 [ 99% 239/241] out/soong/.bootstrap/bin/soong_build out/soong/build.ninja
 FAILED: out/soong/build.ninja
 cd "$(dirname "out/soong/.bootstrap/bin/soong_build")" && BUILDER="$PWD/$(basename "out/soong/.bootstrap/bin/soong_build")" && cd / && env -i "$BUILDER"     --top "$TOP"     --out "out/soong"     -n "out"     -d "out/soong/build.ninja.d"     -t -l out/.module_paths/Android.bp.list -globFile out/soong/.bootstrap/build-globs.ninja -o out/soong/build.ninja --available_env out/soong/soong.environment.available --used_env out/soong/soong.environment.used Android.bp
-error: hardware/interfaces/tests/bar/1.0/Android.bp:12:1: "android.hardware.tests.bar@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/broadcastradio/2.0/Android.bp:12:1: "android.hardware.broadcastradio@2.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/wifi/supplicant/1.1/Android.bp:12:1: "android.hardware.wifi.supplicant@1.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: system/tools/hidl/test/vendor/1.1/Android.bp:12:1: "hidl.tests.vendor@1.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/weaver/1.0/Android.bp:12:1: "android.hardware.weaver@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/drm/1.2/Android.bp:12:1: "android.hardware.drm@1.2-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/input/common/1.0/Android.bp:12:1: "android.hardware.input.common@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/gnss/2.1/Android.bp:12:1: "android.hardware.gnss@2.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/wifi/supplicant/1.0/Android.bp:12:1: "android.hardware.wifi.supplicant@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: system/libhidl/transport/safe_union/1.0/Android.bp:12:1: "android.hidl.safe_union@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/nfc/1.2/Android.bp:12:1: "android.hardware.nfc@1.2-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/biometrics/fingerprint/2.1/Android.bp:12:1: "android.hardware.biometrics.fingerprint@2.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/vibrator/1.3/Android.bp:12:1: "android.hardware.vibrator@1.3-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: vendor/qcom/opensource/interfaces/wifi/hostapd/1.0/Android.bp:3:1: "vendor.qti.hardware.wifi.hostapd@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/bluetooth/a2dp/1.0/Android.bp:12:1: "android.hardware.bluetooth.a2dp@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
+error: packages/modules/IPsec/tests/cts/Android.bp:19:1: "CtsIkeTestCases" depends on undefined module "cts_defaults"
 [ 99% 240/241] test android/soong/apex
 [100% 241/241] test android/soong/sdk
 ninja: build stopped: subcommand failed.
-00:41:26 soong bootstrap failed with: exit status 1
+00:58:11 soong bootstrap failed with: exit status 1

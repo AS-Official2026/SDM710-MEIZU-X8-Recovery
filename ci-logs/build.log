@@ -9,9 +9,9 @@
 ++ case `uname -s` in
 +++ uname -s
 ++ validate_current_shell
-+++ ps -o command -p 11901
++++ ps -o command -p 11291
 ++ local 'current_sh=COMMAND
-/usr/bin/bash -e /home/runner/work/_temp/3fbda047-24ab-4706-a244-f393f0c90609.sh'
+/usr/bin/bash -e /home/runner/work/_temp/efa5e31e-bb41-462b-8802-f29489d87935.sh'
 ++ case "$current_sh" in
 ++ source_vendorsetup
 ++ unset VENDOR_PYTHONPATH
@@ -237,14 +237,14 @@ Trying dependencies-only mode on a non-existing device tree?
 ++ cat /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src/build/envsetup.sh /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src/vendor/twrp/build/envsetup.sh
 ++ tr '()' '  '
 ++ awk '{for(i=1;i<=NF;i++) if($i~/get_build_var/) print $(i+1)}'
-++ tr '\n' ' '
 ++ sort -u
+++ tr '\n' ' '
 + cached_abs_vars=(`cat $T/build/envsetup.sh $T/vendor/twrp/build/envsetup.sh | tr '()' '  ' | awk '{for(i=1;i<=NF;i++) if($i~/get_abs_build_var/) print $(i+1)}' | sort -u | tr '\n' ' '`)
 ++ cat /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src/build/envsetup.sh /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src/vendor/twrp/build/envsetup.sh
 ++ tr '()' '  '
-++ awk '{for(i=1;i<=NF;i++) if($i~/get_abs_build_var/) print $(i+1)}'
 ++ sort -u
 ++ tr '\n' ' '
+++ awk '{for(i=1;i<=NF;i++) if($i~/get_abs_build_var/) print $(i+1)}'
 ++ builtin cd /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src
 ++ build/soong/soong_ui.bash --dumpvars-mode '--vars=2ND_TARGET_GCC_VERSION ANDROID_BUILD_PATHS COMMON_LUNCH_CHOICES HOST_PREBUILT_TAG OUT_DIR PRODUCT_OUT TARGET_ARCH TARGET_BUILD_VARIANT TARGET_DEVICE TARGET_GCC_VERSION TARGET_PLATFORM_VERSION TARGET_PRODUCT print report_config' '--abs-vars=ANDROID_CLANG_PREBUILTS ANDROID_GCC_PREBUILTS ANDROID_JAVA_HOME ANDROID_JAVA_TOOLCHAIN ANDROID_PREBUILTS HOST_OUT HOST_OUT_TESTCASES PRODUCT_OUT SOONG_HOST_OUT TARGET_OUT_TESTCASES print' --var-prefix=var_cache_ --abs-var-prefix=abs_var_cache_
 + build_dicts_script='var_cache_2ND_TARGET_GCC_VERSION='\''4.9'\''
@@ -687,17 +687,17 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 + _wrap_build /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src/build/soong/soong_ui.bash --build-mode --all-modules --dir=/home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src recoveryimage -j4
 + [[ '' == true ]]
 ++ date +%s
-+ local start_time=1795912779
++ local start_time=1795913786
 + /home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src/build/soong/soong_ui.bash --build-mode --all-modules --dir=/home/runner/work/SDM710-MEIZU-X8-Recovery/SDM710-MEIZU-X8-Recovery/src recoveryimage -j4
-00:39:40 ************************************************************
-00:39:40 You are building on a machine with 15.6GB of RAM
-00:39:40 
-00:39:40 The minimum required amount of free memory is around 16GB,
-00:39:40 and even with that, some configurations may not work.
-00:39:40 
-00:39:40 If you run into segfaults or other errors, try reducing your
-00:39:40 -j value.
-00:39:40 ************************************************************
+00:56:26 ************************************************************
+00:56:26 You are building on a machine with 15.6GB of RAM
+00:56:26 
+00:56:26 The minimum required amount of free memory is around 16GB,
+00:56:26 and even with that, some configurations may not work.
+00:56:26 
+00:56:26 If you run into segfaults or other errors, try reducing your
+00:56:26 -j value.
+00:56:26 ************************************************************
 [1mbuild/make/core/soong_config.mk:194: [35mwarning: [0m[1mBOARD_PLAT_PUBLIC_SEPOLICY_DIR has been deprecated. Use SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS instead.[0m
 [1mbuild/make/core/soong_config.mk:195: [35mwarning: [0m[1mBOARD_PLAT_PRIVATE_SEPOLICY_DIR has been deprecated. Use SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS instead.[0m
 ============================================
@@ -726,75 +726,75 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 ============================================
 [  0% 1/241] compile out/soong/.bootstrap/blueprint-deptools/pkg/github.com/google/blueprint/deptools.a
 [  0% 2/241] compile out/soong/.bootstrap/blueprint-parser/pkg/github.com/google/blueprint/parser.a
-[  1% 3/241] compile out/soong/.bootstrap/blueprint-parser/test/github.com/google/blueprint/parser.a
-[  1% 4/241] compile out/soong/.bootstrap/blueprint-pathtools/test/github.com/google/blueprint/pathtools.a
+[  1% 3/241] compile out/soong/.bootstrap/blueprint-pathtools/test/github.com/google/blueprint/pathtools.a
+[  1% 4/241] compile out/soong/.bootstrap/blueprint-parser/test/github.com/google/blueprint/parser.a
 [  2% 5/241] compile out/soong/.bootstrap/blueprint-pathtools/pkg/github.com/google/blueprint/pathtools.a
 [  2% 6/241] compile out/soong/.bootstrap/blueprint-proptools/pkg/github.com/google/blueprint/proptools.a
-[  2% 7/241] compile out/soong/.bootstrap/golang-protobuf-proto/test/github.com/golang/protobuf/proto.a
-[  3% 8/241] compile out/soong/.bootstrap/blueprint-proptools/test/github.com/google/blueprint/proptools.a
+[  2% 7/241] compile out/soong/.bootstrap/blueprint-proptools/test/github.com/google/blueprint/proptools.a
+[  3% 8/241] compile out/soong/.bootstrap/golang-protobuf-proto/test/github.com/golang/protobuf/proto.a
 [  3% 9/241] compile out/soong/.bootstrap/gotestmain/obj/gotestmain.a
-[  4% 10/241] compile out/soong/.bootstrap/golang-protobuf-proto/pkg/github.com/golang/protobuf/proto.a
-[  4% 11/241] compile out/soong/.bootstrap/gotestrunner/obj/gotestrunner.a
-[  4% 12/241] link out/soong/.bootstrap/gotestmain/obj/a.out
-[  5% 13/241] cp out/soong/.bootstrap/bin/gotestmain
-[  5% 14/241] gotestmain out/soong/.bootstrap/aidl-soong-rules/test/test.go
-[  6% 15/241] gotestmain out/soong/.bootstrap/blueprint/test/test.go
-[  6% 16/241] gotestmain out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/test.go
-[  7% 17/241] gotestmain out/soong/.bootstrap/blueprint-parser/test/test.go
+[  4% 10/241] link out/soong/.bootstrap/gotestmain/obj/a.out
+[  4% 11/241] cp out/soong/.bootstrap/bin/gotestmain
+[  4% 12/241] gotestmain out/soong/.bootstrap/aidl-soong-rules/test/test.go
+[  5% 13/241] gotestmain out/soong/.bootstrap/blueprint/test/test.go
+[  5% 14/241] gotestmain out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/test.go
+[  6% 15/241] gotestmain out/soong/.bootstrap/blueprint-parser/test/test.go
+[  6% 16/241] compile out/soong/.bootstrap/golang-protobuf-proto/pkg/github.com/golang/protobuf/proto.a
+[  7% 17/241] gotestmain out/soong/.bootstrap/blueprint-pathtools/test/test.go
 [  7% 18/241] compile out/soong/.bootstrap/blueprint-parser/test/test.a
-[  7% 19/241] link out/soong/.bootstrap/gotestrunner/obj/a.out
-[  8% 20/241] gotestmain out/soong/.bootstrap/blueprint-pathtools/test/test.go
-[  8% 21/241] compile out/soong/.bootstrap/blueprint-pathtools/test/test.a
-[  9% 22/241] compile out/soong/.bootstrap/blueprint/pkg/github.com/google/blueprint.a
-[  9% 23/241] compile out/soong/.bootstrap/blueprint/test/github.com/google/blueprint.a
-[  9% 24/241] compile out/soong/.bootstrap/blueprint/test/test.a
-[ 10% 25/241] compile out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/github.com/google/blueprint/bootstrap/bpdoc.a
-[ 10% 26/241] compile out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/test.a
-[ 11% 27/241] link out/soong/.bootstrap/blueprint-parser/test/test
-[ 11% 28/241] link out/soong/.bootstrap/blueprint-pathtools/test/test
-[ 12% 29/241] gotestmain out/soong/.bootstrap/blueprint-proptools/test/test.go
-[ 12% 30/241] compile out/soong/.bootstrap/blueprint-proptools/test/test.a
-[ 12% 31/241] compile out/soong/.bootstrap/blueprint-bootstrap-bpdoc/pkg/github.com/google/blueprint/bootstrap/bpdoc.a
-[ 13% 32/241] link out/soong/.bootstrap/blueprint/test/test
-[ 13% 33/241] gotestmain out/soong/.bootstrap/gki-soong-rules/test/test.go
-[ 14% 34/241] gotestmain out/soong/.bootstrap/golang-protobuf-proto/test/test.go
-[ 14% 35/241] compile out/soong/.bootstrap/blueprint-bootstrap/pkg/github.com/google/blueprint/bootstrap.a
-[ 14% 36/241] cp out/soong/.bootstrap/bin/gotestrunner
-[ 15% 37/241] compile out/soong/.bootstrap/golang-protobuf-proto/test/test.a
-[ 15% 38/241] test github.com/google/blueprint/parser
-[ 16% 39/241] test github.com/google/blueprint
-[ 16% 40/241] link out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/test
-[ 17% 41/241] test github.com/google/blueprint/bootstrap/bpdoc
-[ 17% 42/241] link out/soong/.bootstrap/blueprint-proptools/test/test
-[ 17% 43/241] test github.com/google/blueprint/proptools
-[ 18% 44/241] compile out/soong/.bootstrap/loadplugins/obj/loadplugins.a
-[ 18% 45/241] test github.com/google/blueprint/pathtools
-[ 19% 46/241] compile out/soong/.bootstrap/sbox_proto/pkg/android/soong/cmd/sbox/sbox_proto.a
-[ 19% 47/241] compile out/soong/.bootstrap/soong/pkg/android/soong.a
-[ 19% 48/241] gotestmain out/soong/.bootstrap/soong-android/test/test.go
-[ 20% 49/241] gotestmain out/soong/.bootstrap/soong-android-soongconfig/test/test.go
-[ 20% 50/241] compile out/soong/.bootstrap/soong-android-soongconfig/test/android/soong/android/soongconfig.a
-[ 21% 51/241] compile out/soong/.bootstrap/soong-android-soongconfig/pkg/android/soong/android/soongconfig.a
-[ 21% 52/241] link out/soong/.bootstrap/golang-protobuf-proto/test/test
+[  7% 19/241] compile out/soong/.bootstrap/blueprint-pathtools/test/test.a
+[  8% 20/241] compile out/soong/.bootstrap/blueprint/pkg/github.com/google/blueprint.a
+[  8% 21/241] link out/soong/.bootstrap/blueprint-parser/test/test
+[  9% 22/241] link out/soong/.bootstrap/blueprint-pathtools/test/test
+[  9% 23/241] gotestmain out/soong/.bootstrap/blueprint-proptools/test/test.go
+[  9% 24/241] compile out/soong/.bootstrap/blueprint-proptools/test/test.a
+[ 10% 25/241] compile out/soong/.bootstrap/blueprint/test/github.com/google/blueprint.a
+[ 10% 26/241] compile out/soong/.bootstrap/blueprint-bootstrap-bpdoc/pkg/github.com/google/blueprint/bootstrap/bpdoc.a
+[ 11% 27/241] compile out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/github.com/google/blueprint/bootstrap/bpdoc.a
+[ 11% 28/241] compile out/soong/.bootstrap/blueprint/test/test.a
+[ 12% 29/241] compile out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/test.a
+[ 12% 30/241] compile out/soong/.bootstrap/blueprint-bootstrap/pkg/github.com/google/blueprint/bootstrap.a
+[ 12% 31/241] gotestmain out/soong/.bootstrap/gki-soong-rules/test/test.go
+[ 13% 32/241] gotestmain out/soong/.bootstrap/golang-protobuf-proto/test/test.go
+[ 13% 33/241] link out/soong/.bootstrap/blueprint-proptools/test/test
+[ 14% 34/241] compile out/soong/.bootstrap/golang-protobuf-proto/test/test.a
+[ 14% 35/241] compile out/soong/.bootstrap/gotestrunner/obj/gotestrunner.a
+[ 14% 36/241] link out/soong/.bootstrap/blueprint-bootstrap-bpdoc/test/test
+[ 15% 37/241] compile out/soong/.bootstrap/loadplugins/obj/loadplugins.a
+[ 15% 38/241] link out/soong/.bootstrap/blueprint/test/test
+[ 16% 39/241] link out/soong/.bootstrap/golang-protobuf-proto/test/test
+[ 16% 40/241] compile out/soong/.bootstrap/sbox_proto/pkg/android/soong/cmd/sbox/sbox_proto.a
+[ 17% 41/241] compile out/soong/.bootstrap/soong/pkg/android/soong.a
+[ 17% 42/241] link out/soong/.bootstrap/gotestrunner/obj/a.out
+[ 17% 43/241] gotestmain out/soong/.bootstrap/soong-android/test/test.go
+[ 18% 44/241] cp out/soong/.bootstrap/bin/gotestrunner
+[ 18% 45/241] gotestmain out/soong/.bootstrap/soong-android-soongconfig/test/test.go
+[ 19% 46/241] test github.com/google/blueprint
+[ 19% 47/241] test github.com/google/blueprint/bootstrap/bpdoc
+[ 19% 48/241] test github.com/google/blueprint/parser
+[ 20% 49/241] test github.com/google/blueprint/proptools
+[ 20% 50/241] test github.com/golang/protobuf/proto
+[ 21% 51/241] compile out/soong/.bootstrap/soong-android-soongconfig/test/android/soong/android/soongconfig.a
+[ 21% 52/241] test github.com/google/blueprint/pathtools
 [ 21% 53/241] link out/soong/.bootstrap/loadplugins/obj/a.out
-[ 22% 54/241] cp out/soong/.bootstrap/bin/loadplugins
-[ 22% 55/241] test github.com/golang/protobuf/proto
-[ 23% 56/241] compile out/soong/.bootstrap/soong-android-soongconfig/test/test.a
-[ 23% 57/241] gotestmain out/soong/.bootstrap/soong-apex/test/test.go
-[ 24% 58/241] gotestmain out/soong/.bootstrap/soong-bazel/test/test.go
+[ 22% 54/241] compile out/soong/.bootstrap/soong-android-soongconfig/test/test.a
+[ 22% 55/241] cp out/soong/.bootstrap/bin/loadplugins
+[ 23% 56/241] gotestmain out/soong/.bootstrap/soong-apex/test/test.go
+[ 23% 57/241] gotestmain out/soong/.bootstrap/soong-bazel/test/test.go
+[ 24% 58/241] compile out/soong/.bootstrap/soong-android-soongconfig/pkg/android/soong/android/soongconfig.a
 [ 24% 59/241] gotestmain out/soong/.bootstrap/soong-bp2build/test/test.go
 [ 24% 60/241] gotestmain out/soong/.bootstrap/soong-bpf/test/test.go
 [ 25% 61/241] gotestmain out/soong/.bootstrap/soong-cc/test/test.go
 [ 25% 62/241] gotestmain out/soong/.bootstrap/soong-cc-config/test/test.go
 [ 26% 63/241] compile out/soong/.bootstrap/soong-bazel/pkg/android/soong/bazel.a
-[ 26% 64/241] compile out/soong/.bootstrap/soong-cquery/test/android/soong/bazel/cquery.a
+[ 26% 64/241] compile out/soong/.bootstrap/soong-bazel/test/android/soong/bazel.a
 [ 26% 65/241] gotestmain out/soong/.bootstrap/soong-cquery/test/test.go
-[ 27% 66/241] compile out/soong/.bootstrap/soong-bazel/test/android/soong/bazel.a
+[ 27% 66/241] compile out/soong/.bootstrap/soong-cquery/test/android/soong/bazel/cquery.a
 [ 27% 67/241] compile out/soong/.bootstrap/soong-cquery/pkg/android/soong/bazel/cquery.a
-[ 28% 68/241] compile out/soong/.bootstrap/soong-cquery/test/test.a
+[ 28% 68/241] compile out/soong/.bootstrap/soong-bazel/test/test.a
 [ 28% 69/241] gotestmain out/soong/.bootstrap/soong-dexpreopt/test/test.go
-[ 29% 70/241] gotestmain out/soong/.bootstrap/soong-etc/test/test.go
-[ 29% 71/241] compile out/soong/.bootstrap/soong-bazel/test/test.a
+[ 29% 70/241] compile out/soong/.bootstrap/soong-cquery/test/test.a
+[ 29% 71/241] gotestmain out/soong/.bootstrap/soong-etc/test/test.go
 [ 29% 72/241] gotestmain out/soong/.bootstrap/soong-filesystem/test/test.go
 [ 30% 73/241] gotestmain out/soong/.bootstrap/soong-genrule/test/test.go
 [ 30% 74/241] gotestmain out/soong/.bootstrap/soong-java/test/test.go
@@ -802,22 +802,22 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 31% 76/241] gotestmain out/soong/.bootstrap/soong-linkerconfig/test/test.go
 [ 31% 77/241] gotestmain out/soong/.bootstrap/soong-python/test/test.go
 [ 32% 78/241] link out/soong/.bootstrap/soong-android-soongconfig/test/test
-[ 32% 79/241] test android/soong/android/soongconfig
-[ 33% 80/241] compile out/soong/.bootstrap/soong-remoteexec/test/android/soong/remoteexec.a
-[ 33% 81/241] gotestmain out/soong/.bootstrap/soong-remoteexec/test/test.go
-[ 34% 82/241] compile out/soong/.bootstrap/soong-remoteexec/pkg/android/soong/remoteexec.a
-[ 34% 83/241] compile out/soong/.bootstrap/soong-remoteexec/test/test.a
-[ 34% 84/241] link out/soong/.bootstrap/soong-cquery/test/test
-[ 35% 85/241] test android/soong/bazel/cquery
+[ 32% 79/241] compile out/soong/.bootstrap/soong-remoteexec/test/android/soong/remoteexec.a
+[ 33% 80/241] gotestmain out/soong/.bootstrap/soong-remoteexec/test/test.go
+[ 33% 81/241] test android/soong/android/soongconfig
+[ 34% 82/241] compile out/soong/.bootstrap/soong-remoteexec/test/test.a
+[ 34% 83/241] compile out/soong/.bootstrap/soong-remoteexec/pkg/android/soong/remoteexec.a
+[ 34% 84/241] compile out/soong/.bootstrap/soong-response/test/android/soong/response.a
+[ 35% 85/241] link out/soong/.bootstrap/soong-cquery/test/test
 [ 35% 86/241] gotestmain out/soong/.bootstrap/soong-response/test/test.go
-[ 36% 87/241] compile out/soong/.bootstrap/soong-response/test/android/soong/response.a
+[ 36% 87/241] test android/soong/bazel/cquery
 [ 36% 88/241] compile out/soong/.bootstrap/soong-response/pkg/android/soong/response.a
-[ 36% 89/241] gotestmain out/soong/.bootstrap/soong-rust/test/test.go
-[ 37% 90/241] compile out/soong/.bootstrap/soong-response/test/test.a
-[ 37% 91/241] gotestmain out/soong/.bootstrap/soong-sdk/test/test.go
-[ 38% 92/241] link out/soong/.bootstrap/soong-bazel/test/test
+[ 36% 89/241] compile out/soong/.bootstrap/soong-response/test/test.a
+[ 37% 90/241] link out/soong/.bootstrap/soong-bazel/test/test
+[ 37% 91/241] gotestmain out/soong/.bootstrap/soong-rust/test/test.go
+[ 38% 92/241] test android/soong/bazel
 [ 38% 93/241] gotestmain out/soong/.bootstrap/soong-sh/test/test.go
-[ 39% 94/241] test android/soong/bazel
+[ 39% 94/241] gotestmain out/soong/.bootstrap/soong-sdk/test/test.go
 [ 39% 95/241] gotestmain out/soong/.bootstrap/soong-shared/test/test.go
 [ 39% 96/241] compile out/soong/.bootstrap/soong-shared/test/android/soong/shared.a
 [ 40% 97/241] compile out/soong/.bootstrap/soong-shared/pkg/android/soong/shared.a
@@ -826,8 +826,8 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 41% 100/241] link out/soong/.bootstrap/soong-remoteexec/test/test
 [ 41% 101/241] test android/soong/remoteexec
 [ 42% 102/241] gotestmain out/soong/.bootstrap/soong-xml/test/test.go
-[ 42% 103/241] create out/soong/.bootstrap/soong_build/gen/plugin.go
-[ 43% 104/241] compile out/soong/.bootstrap/soong-ui-metrics_proto/pkg/android/soong/ui/metrics/metrics_proto.a
+[ 42% 103/241] compile out/soong/.bootstrap/soong-ui-metrics_proto/pkg/android/soong/ui/metrics/metrics_proto.a
+[ 43% 104/241] create out/soong/.bootstrap/soong_build/gen/plugin.go
 [ 43% 105/241] link out/soong/.bootstrap/soong-response/test/test
 [ 43% 106/241] test android/soong/response
 [ 44% 107/241] link out/soong/.bootstrap/soong-shared/test/test
@@ -836,22 +836,22 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 45% 110/241] compile out/soong/.bootstrap/soong-bloaty/pkg/android/soong/bloaty.a
 [ 46% 111/241] compile out/soong/.bootstrap/kernel-config-soong-rules/pkg/android/soong/kernel/configs.a
 [ 46% 112/241] compile out/soong/.bootstrap/soong-cc-config/test/android/soong/cc/config.a
-[ 46% 113/241] compile out/soong/.bootstrap/soong-cc-config/pkg/android/soong/cc/config.a
-[ 47% 114/241] compile out/soong/.bootstrap/soong-dexpreopt/test/android/soong/dexpreopt.a
-[ 47% 115/241] compile out/soong/.bootstrap/soong-cc-config/test/test.a
+[ 46% 113/241] compile out/soong/.bootstrap/soong-cc-config/test/test.a
+[ 47% 114/241] compile out/soong/.bootstrap/soong-cc-config/pkg/android/soong/cc/config.a
+[ 47% 115/241] compile out/soong/.bootstrap/soong-dexpreopt/test/android/soong/dexpreopt.a
 [ 48% 116/241] compile out/soong/.bootstrap/soong-dexpreopt/test/test.a
 [ 48% 117/241] compile out/soong/.bootstrap/soong-dexpreopt/pkg/android/soong/dexpreopt.a
 [ 48% 118/241] compile out/soong/.bootstrap/soong-etc/test/android/soong/etc.a
 [ 49% 119/241] compile out/soong/.bootstrap/soong-etc/test/test.a
 [ 49% 120/241] link out/soong/.bootstrap/soong-cc-config/test/test
 [ 50% 121/241] test android/soong/cc/config
-[ 50% 122/241] link out/soong/.bootstrap/soong-dexpreopt/test/test
-[ 51% 123/241] test android/soong/dexpreopt
-[ 51% 124/241] compile out/soong/.bootstrap/soong-etc/pkg/android/soong/etc.a
-[ 51% 125/241] compile out/soong/.bootstrap/soong-android/test/android/soong/android.a
-[ 52% 126/241] compile out/soong/.bootstrap/soong-android/test/test.a
-[ 52% 127/241] compile out/soong/.bootstrap/soong-genrule/pkg/android/soong/genrule.a
-[ 53% 128/241] compile out/soong/.bootstrap/soong-genrule/test/android/soong/genrule.a
+[ 50% 122/241] compile out/soong/.bootstrap/soong-android/test/android/soong/android.a
+[ 51% 123/241] compile out/soong/.bootstrap/soong-etc/pkg/android/soong/etc.a
+[ 51% 124/241] compile out/soong/.bootstrap/soong-android/test/test.a
+[ 51% 125/241] link out/soong/.bootstrap/soong-dexpreopt/test/test
+[ 52% 126/241] test android/soong/dexpreopt
+[ 52% 127/241] compile out/soong/.bootstrap/soong-genrule/test/android/soong/genrule.a
+[ 53% 128/241] compile out/soong/.bootstrap/soong-genrule/pkg/android/soong/genrule.a
 [ 53% 129/241] compile out/soong/.bootstrap/soong-genrule/test/test.a
 [ 53% 130/241] link out/soong/.bootstrap/soong-etc/test/test
 [ 54% 131/241] compile out/soong/.bootstrap/soong-fs_config/pkg/android/soong/fs_config.a
@@ -859,16 +859,16 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 55% 133/241] compile out/soong/.bootstrap/soong-icu/pkg/android/soong/icu.a
 [ 55% 134/241] compile out/soong/.bootstrap/soong-java-config/pkg/android/soong/java/config.a
 [ 56% 135/241] compile out/soong/.bootstrap/soong-phony/pkg/android/soong/phony.a
-[ 56% 136/241] compile out/soong/.bootstrap/soong-libchrome/pkg/android/soong/external/libchrome.a
-[ 56% 137/241] compile out/soong/.bootstrap/soong-ca-certificates/pkg/android/soong/system/ca-certificates.a
-[ 57% 138/241] compile out/soong/.bootstrap/soong-tradefed/pkg/android/soong/tradefed.a
-[ 57% 139/241] compile out/soong/.bootstrap/soong-rust-config/pkg/android/soong/rust/config.a
-[ 58% 140/241] link out/soong/.bootstrap/soong-android/test/test
+[ 56% 136/241] compile out/soong/.bootstrap/soong-ca-certificates/pkg/android/soong/system/ca-certificates.a
+[ 56% 137/241] compile out/soong/.bootstrap/soong-libchrome/pkg/android/soong/external/libchrome.a
+[ 57% 138/241] link out/soong/.bootstrap/soong-android/test/test
+[ 57% 139/241] compile out/soong/.bootstrap/soong-tradefed/pkg/android/soong/tradefed.a
+[ 58% 140/241] compile out/soong/.bootstrap/soong-rust-config/pkg/android/soong/rust/config.a
 [ 58% 141/241] link out/soong/.bootstrap/soong-genrule/test/test
 [ 58% 142/241] test android/soong/genrule
-[ 59% 143/241] compile out/soong/.bootstrap/soong-python/test/android/soong/python.a
-[ 59% 144/241] compile out/soong/.bootstrap/soong-python/test/test.a
-[ 60% 145/241] test android/soong/android
+[ 59% 143/241] test android/soong/android
+[ 59% 144/241] compile out/soong/.bootstrap/soong-python/test/android/soong/python.a
+[ 60% 145/241] compile out/soong/.bootstrap/soong-python/test/test.a
 [ 60% 146/241] compile out/soong/.bootstrap/soong-python/pkg/android/soong/python.a
 [ 60% 147/241] compile out/soong/.bootstrap/soong-twrp-generator/pkg/twrp/soong/generator.a
 [ 61% 148/241] compile out/soong/.bootstrap/soong-xml/test/android/soong/xml.a
@@ -876,16 +876,16 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 62% 150/241] link out/soong/.bootstrap/soong-python/test/test
 [ 62% 151/241] test android/soong/python
 [ 63% 152/241] compile out/soong/.bootstrap/soong-xml/pkg/android/soong/xml.a
-[ 63% 153/241] compile out/soong/.bootstrap/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a
-[ 63% 154/241] link out/soong/.bootstrap/soong-xml/test/test
+[ 63% 153/241] link out/soong/.bootstrap/soong-xml/test/test
+[ 63% 154/241] compile out/soong/.bootstrap/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a
 [ 64% 155/241] test android/soong/xml
 [ 64% 156/241] compile out/soong/.bootstrap/soong-cc/pkg/android/soong/cc.a
 [ 65% 157/241] compile out/soong/.bootstrap/soong-bpf/test/android/soong/bpf.a
-[ 65% 158/241] compile out/soong/.bootstrap/soong-clang/pkg/android/soong/external/clang.a
+[ 65% 158/241] compile out/soong/.bootstrap/soong-bpf/pkg/android/soong/bpf.a
 [ 65% 159/241] compile out/soong/.bootstrap/soong-bpf/test/test.a
-[ 66% 160/241] compile out/soong/.bootstrap/soong-bpf/pkg/android/soong/bpf.a
-[ 66% 161/241] compile out/soong/.bootstrap/soong-clang-prebuilts/pkg/android/soong/prebuilts/clang/host/linux-x86/clangprebuilts.a
-[ 67% 162/241] compile out/soong/.bootstrap/soong-cc/test/android/soong/cc.a
+[ 66% 160/241] compile out/soong/.bootstrap/soong-clang/pkg/android/soong/external/clang.a
+[ 66% 161/241] compile out/soong/.bootstrap/soong-cc/test/android/soong/cc.a
+[ 67% 162/241] compile out/soong/.bootstrap/soong-clang-prebuilts/pkg/android/soong/prebuilts/clang/host/linux-x86/clangprebuilts.a
 [ 67% 163/241] compile out/soong/.bootstrap/soong-cc/test/test.a
 [ 68% 164/241] link out/soong/.bootstrap/soong-bpf/test/test
 [ 68% 165/241] link out/soong/.bootstrap/soong-cc/test/test
@@ -900,16 +900,16 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 72% 174/241] compile out/soong/.bootstrap/soong-libminuitwrp_defaults/pkg/bootable/recovery/minuitwrp.a
 [ 72% 175/241] compile out/soong/.bootstrap/soong-linkerconfig/test/android/soong/linkerconfig.a
 [ 73% 176/241] compile out/soong/.bootstrap/soong-linkerconfig/test/test.a
-[ 73% 177/241] compile out/soong/.bootstrap/soong-java/pkg/android/soong/java.a
-[ 73% 178/241] compile out/soong/.bootstrap/soong-java/test/android/soong/java.a
-[ 74% 179/241] compile out/soong/.bootstrap/soong-java/test/test.a
-[ 74% 180/241] compile out/soong/.bootstrap/hidl-soong-rules/pkg/android/soong/hidl.a
-[ 75% 181/241] compile out/soong/.bootstrap/soong-linkerconfig/pkg/android/soong/linkerconfig.a
-[ 75% 182/241] link out/soong/.bootstrap/soong-linkerconfig/test/test
-[ 75% 183/241] compile out/soong/.bootstrap/soong-filesystem/pkg/android/soong/filesystem.a
-[ 76% 184/241] test android/soong/linkerconfig
-[ 76% 185/241] compile out/soong/.bootstrap/soong-filesystem/test/android/soong/filesystem.a
-[ 77% 186/241] compile out/soong/.bootstrap/soong-filesystem/test/test.a
+[ 73% 177/241] compile out/soong/.bootstrap/soong-java/test/android/soong/java.a
+[ 73% 178/241] compile out/soong/.bootstrap/soong-java/test/test.a
+[ 74% 179/241] compile out/soong/.bootstrap/soong-java/pkg/android/soong/java.a
+[ 74% 180/241] link out/soong/.bootstrap/soong-linkerconfig/test/test
+[ 75% 181/241] test android/soong/linkerconfig
+[ 75% 182/241] compile out/soong/.bootstrap/soong-linkerconfig/pkg/android/soong/linkerconfig.a
+[ 75% 183/241] compile out/soong/.bootstrap/hidl-soong-rules/pkg/android/soong/hidl.a
+[ 76% 184/241] compile out/soong/.bootstrap/soong-filesystem/test/android/soong/filesystem.a
+[ 76% 185/241] compile out/soong/.bootstrap/soong-filesystem/test/test.a
+[ 77% 186/241] compile out/soong/.bootstrap/soong-filesystem/pkg/android/soong/filesystem.a
 [ 77% 187/241] compile out/soong/.bootstrap/soong-llvm/pkg/android/soong/external/llvm.a
 [ 78% 188/241] link out/soong/.bootstrap/soong-java/test/test
 [ 78% 189/241] link out/soong/.bootstrap/soong-filesystem/test/test
@@ -944,8 +944,8 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 90% 218/241] test android/soong/cc
 [ 90% 219/241] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
 [ 91% 220/241] link out/soong/.bootstrap/soong-bp2build/test/test
-[ 91% 221/241] test android/soong/bp2build
-[ 92% 222/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 91% 221/241] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 92% 222/241] test android/soong/bp2build
 [ 92% 223/241] compile out/soong/.bootstrap/soong-sdk/test/test.a
 [ 92% 224/241] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
 [ 93% 225/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
@@ -965,22 +965,8 @@ PRODUCT_SOONG_NAMESPACES=device/meizu/m1852
 [ 99% 239/241] out/soong/.bootstrap/bin/soong_build out/soong/build.ninja
 FAILED: out/soong/build.ninja
 cd "$(dirname "out/soong/.bootstrap/bin/soong_build")" && BUILDER="$PWD/$(basename "out/soong/.bootstrap/bin/soong_build")" && cd / && env -i "$BUILDER"     --top "$TOP"     --out "out/soong"     -n "out"     -d "out/soong/build.ninja.d"     -t -l out/.module_paths/Android.bp.list -globFile out/soong/.bootstrap/build-globs.ninja -o out/soong/build.ninja --available_env out/soong/soong.environment.available --used_env out/soong/soong.environment.used Android.bp
-error: hardware/interfaces/tests/bar/1.0/Android.bp:12:1: "android.hardware.tests.bar@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/broadcastradio/2.0/Android.bp:12:1: "android.hardware.broadcastradio@2.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/wifi/supplicant/1.1/Android.bp:12:1: "android.hardware.wifi.supplicant@1.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: system/tools/hidl/test/vendor/1.1/Android.bp:12:1: "hidl.tests.vendor@1.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/weaver/1.0/Android.bp:12:1: "android.hardware.weaver@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/drm/1.2/Android.bp:12:1: "android.hardware.drm@1.2-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/input/common/1.0/Android.bp:12:1: "android.hardware.input.common@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/gnss/2.1/Android.bp:12:1: "android.hardware.gnss@2.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/wifi/supplicant/1.0/Android.bp:12:1: "android.hardware.wifi.supplicant@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: system/libhidl/transport/safe_union/1.0/Android.bp:12:1: "android.hidl.safe_union@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/nfc/1.2/Android.bp:12:1: "android.hardware.nfc@1.2-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/biometrics/fingerprint/2.1/Android.bp:12:1: "android.hardware.biometrics.fingerprint@2.1-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/vibrator/1.3/Android.bp:12:1: "android.hardware.vibrator@1.3-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: vendor/qcom/opensource/interfaces/wifi/hostapd/1.0/Android.bp:3:1: "vendor.qti.hardware.wifi.hostapd@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
-error: hardware/interfaces/bluetooth/a2dp/1.0/Android.bp:12:1: "android.hardware.bluetooth.a2dp@1.0-vts.fuzzer" depends on undefined module "vts_proto_fuzzer_default"
+error: packages/modules/IPsec/tests/cts/Android.bp:19:1: "CtsIkeTestCases" depends on undefined module "cts_defaults"
 [ 99% 240/241] test android/soong/apex
 [100% 241/241] test android/soong/sdk
 ninja: build stopped: subcommand failed.
-00:41:26 soong bootstrap failed with: exit status 1
+00:58:11 soong bootstrap failed with: exit status 1
