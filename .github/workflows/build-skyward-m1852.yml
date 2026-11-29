@@ -81,19 +81,21 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/src"
           set -o pipefail
+          : > /tmp/sync.log
           for attempt in 1 2 3; do
-            echo "=== sync attempt $attempt ==="
-            repo sync -j6 --force-sync --no-clone-bundle --no-tags 2>&1 | tee /tmp/sync.log | tail -15
+            echo "=== sync attempt $attempt ===" | tee -a /tmp/sync.log
+            repo sync -j4 --force-sync --no-clone-bundle --no-tags 2>&1 | tee -a /tmp/sync.log | tail -10
             rc=${PIPESTATUS[0]}
-            echo "SYNC_RC=$rc"
+            echo "SYNC_RC=$rc" | tee -a /tmp/sync.log
             [ "$rc" = "0" ] && break
+            df -h / | tee -a /tmp/sync.log
             sleep 15
           done
-          echo "=== size ==="; du -sh . 2>/dev/null || true
-          df -h /
-          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: no envsetup.sh"; exit 92; }
-          sz=$(du -sm . 2>/dev/null | cut -f1); echo "TREE_MB=$sz"
-          [ "${sz:-0}" -lt 20000 ] && { echo "SYNC_TOO_SMALL: ${sz}MB"; exit 94; }
+          echo "=== size ==="; du -sh . 2>/dev/null | tee -a /tmp/sync.log
+          df -h / | tee -a /tmp/sync.log
+          test -f build/envsetup.sh || { echo "SYNC_INCOMPLETE: no envsetup.sh" | tee -a /tmp/sync.log; exit 92; }
+          sz=$(du -sm . 2>/dev/null | cut -f1); echo "TREE_MB=$sz" | tee -a /tmp/sync.log
+          [ "${sz:-0}" -lt 20000 ] && { echo "SYNC_TOO_SMALL: ${sz}MB" | tee -a /tmp/sync.log; exit 94; }
           exit $rc
 
       - name: Inject m1852 device tree
@@ -151,6 +153,11 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE"
           mkdir -p ci-logs
+          if [ -f /tmp/sync.log ]; then
+            tail -c 200000 /tmp/sync.log > ci-logs/sync.log
+            grep -iE 'error|fatal|failed|cannot|denied|timeout|no space|disk' /tmp/sync.log \
+              | head -80 > ci-logs/sync-errors.txt || true
+          fi
           if [ -f /tmp/build.log ]; then
             tail -c 300000 /tmp/build.log > ci-logs/build.log
             grep -inE 'error:|failed|FAILED|ninja: build stopped|cannot|No rule|fatal' /tmp/build.log \
@@ -167,6 +174,16 @@ jobs:
             echo
             echo '## resources'
             nproc; free -g; df -h / 2>/dev/null || true
+            echo
+            echo '## sync.log last 40 lines'
+            echo '```'
+            tail -40 /tmp/sync.log 2>/dev/null || echo '(no sync.log)'
+            echo '```'
+            echo
+            echo '## sync error lines'
+            echo '```'
+            head -30 ci-logs/sync-errors.txt 2>/dev/null || echo '(none)'
+            echo '```'
             echo
             echo '## build.log last 60 lines'
             echo '```'
