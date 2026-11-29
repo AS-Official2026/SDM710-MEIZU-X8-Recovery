@@ -94,6 +94,22 @@ jobs:
           grep -m1 'fetch=' default.xml
           echo 'TWRP minimal manifest already removes 828 projects; no extra trim needed'
 
+      - name: Restore projects required by hidl fuzzers
+        run: |
+          cd "$GITHUB_WORKSPACE/src/.repo/manifests"
+          # remove-minimal.xml 删掉了 test/vts-testcase/fuzz 等，但 hardware/interfaces
+          # 里 hidl-gen 自动生成的 *-vts.fuzzer 依赖 vts_proto_fuzzer_default，缺了会
+          # 让 soong 在生成 build.ninja 时直接失败（depends on undefined module）。
+          cat > restore.xml <<'XMLEOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <manifest>
+            <project path="test/vts-testcase/fuzz" name="platform/test/vts-testcase/fuzz" groups="pdk,tests" />
+            <project path="external/oss-fuzz" name="platform/external/oss-fuzz" groups="pdk" />
+          </manifest>
+          XMLEOF
+          sed -i 's#</manifest>#    <include name="restore.xml"/>\n</manifest>#' twrp-default.xml
+          echo "restore entries: $(grep -c '<project ' restore.xml)"
+          tail -5 twrp-default.xml
       - name: repo sync
         timeout-minutes: 150
         run: |
