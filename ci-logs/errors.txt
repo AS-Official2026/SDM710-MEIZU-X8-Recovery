@@ -1,4 +1,4 @@
 966:FAILED: out/soong/build.ninja
-968:error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
+968:error: packages/modules/Connectivity/Tethering/tests/integration/Android.bp:102:1: "TetheringCoverageTests" depends on undefined module "libnetworkstackutilsjni_deps"
 971:ninja: build stopped: subcommand failed.
-972:01:09:07 soong bootstrap failed with: exit status 1
+972:01:23:38 soong bootstrap failed with: exit status 1

@@ -1,4 +1,4 @@
-# run 46209274380 — 2026-11-29T01:09:07Z
+# run 46210144853 — 2026-11-29T01:23:38Z
 
 ## resources
 4
@@ -11,10 +11,10 @@ Filesystem      Size  Used Avail Use% Mounted on
 ## build.log last 60 lines
 ```
 [ 77% 187/241] compile out/soong/.bootstrap/soong-filesystem/test/test.a
-[ 78% 188/241] link out/soong/.bootstrap/soong-java/test/test
-[ 78% 189/241] link out/soong/.bootstrap/soong-filesystem/test/test
-[ 78% 190/241] compile out/soong/.bootstrap/soong-rust/test/android/soong/rust.a
-[ 79% 191/241] compile out/soong/.bootstrap/soong-rust/test/test.a
+[ 78% 188/241] compile out/soong/.bootstrap/soong-rust/test/android/soong/rust.a
+[ 78% 189/241] compile out/soong/.bootstrap/soong-rust/test/test.a
+[ 78% 190/241] link out/soong/.bootstrap/soong-filesystem/test/test
+[ 79% 191/241] link out/soong/.bootstrap/soong-java/test/test
 [ 79% 192/241] test android/soong/filesystem
 [ 80% 193/241] link out/soong/.bootstrap/soong-rust/test/test
 [ 80% 194/241] compile out/soong/.bootstrap/soong-rust/pkg/android/soong/rust.a
@@ -48,8 +48,8 @@ Filesystem      Size  Used Avail Use% Mounted on
 [ 92% 222/241] link out/soong/.bootstrap/soong-bp2build/test/test
 [ 92% 223/241] test android/soong/bp2build
 [ 92% 224/241] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
-[ 93% 225/241] link out/soong/.bootstrap/soong-sdk/test/test
-[ 93% 226/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 93% 225/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 93% 226/241] link out/soong/.bootstrap/soong-sdk/test/test
 [ 94% 227/241] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
 [ 94% 228/241] compile out/soong/.bootstrap/soong-sysprop/test/test.a
 [ 95% 229/241] link out/soong/.bootstrap/soong-sysprop/test/test
@@ -65,19 +65,19 @@ Filesystem      Size  Used Avail Use% Mounted on
 [ 99% 239/241] out/soong/.bootstrap/bin/soong_build out/soong/build.ninja
 FAILED: out/soong/build.ninja
 cd "$(dirname "out/soong/.bootstrap/bin/soong_build")" && BUILDER="$PWD/$(basename "out/soong/.bootstrap/bin/soong_build")" && cd / && env -i "$BUILDER"     --top "$TOP"     --out "out/soong"     -n "out"     -d "out/soong/build.ninja.d"     -t -l out/.module_paths/Android.bp.list -globFile out/soong/.bootstrap/build-globs.ninja -o out/soong/build.ninja --available_env out/soong/soong.environment.available --used_env out/soong/soong.environment.used Android.bp
-error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
-[ 99% 240/241] test android/soong/sdk
-[100% 241/241] test android/soong/apex
+error: packages/modules/Connectivity/Tethering/tests/integration/Android.bp:102:1: "TetheringCoverageTests" depends on undefined module "libnetworkstackutilsjni_deps"
+[ 99% 240/241] test android/soong/apex
+[100% 241/241] test android/soong/sdk
 ninja: build stopped: subcommand failed.
-01:09:07 soong bootstrap failed with: exit status 1
+01:23:38 soong bootstrap failed with: exit status 1
 ```
 
 ## error lines (first 60)
 ```
 966:FAILED: out/soong/build.ninja
-968:error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
+968:error: packages/modules/Connectivity/Tethering/tests/integration/Android.bp:102:1: "TetheringCoverageTests" depends on undefined module "libnetworkstackutilsjni_deps"
 971:ninja: build stopped: subcommand failed.
-972:01:09:07 soong bootstrap failed with: exit status 1
+972:01:23:38 soong bootstrap failed with: exit status 1
 ```
 
 ## context around first error
@@ -97,8 +97,8 @@ ninja: build stopped: subcommand failed.
 [ 92% 222/241] link out/soong/.bootstrap/soong-bp2build/test/test
 [ 92% 223/241] test android/soong/bp2build
 [ 92% 224/241] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
-[ 93% 225/241] link out/soong/.bootstrap/soong-sdk/test/test
-[ 93% 226/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 93% 225/241] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 93% 226/241] link out/soong/.bootstrap/soong-sdk/test/test
 [ 94% 227/241] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
 [ 94% 228/241] compile out/soong/.bootstrap/soong-sysprop/test/test.a
 [ 95% 229/241] link out/soong/.bootstrap/soong-sysprop/test/test
@@ -114,18 +114,18 @@ ninja: build stopped: subcommand failed.
 [ 99% 239/241] out/soong/.bootstrap/bin/soong_build out/soong/build.ninja
 FAILED: out/soong/build.ninja
 cd "$(dirname "out/soong/.bootstrap/bin/soong_build")" && BUILDER="$PWD/$(basename "out/soong/.bootstrap/bin/soong_build")" && cd / && env -i "$BUILDER"     --top "$TOP"     --out "out/soong"     -n "out"     -d "out/soong/build.ninja.d"     -t -l out/.module_paths/Android.bp.list -globFile out/soong/.bootstrap/build-globs.ninja -o out/soong/build.ninja --available_env out/soong/soong.environment.available --used_env out/soong/soong.environment.used Android.bp
-error: hardware/interfaces/neuralnetworks/utils/service/Android.bp:26:1: "neuralnetworks_utils_hal_service" depends on undefined module "neuralnetworks_utils_defaults"
-[ 99% 240/241] test android/soong/sdk
-[100% 241/241] test android/soong/apex
+error: packages/modules/Connectivity/Tethering/tests/integration/Android.bp:102:1: "TetheringCoverageTests" depends on undefined module "libnetworkstackutilsjni_deps"
+[ 99% 240/241] test android/soong/apex
+[100% 241/241] test android/soong/sdk
 ninja: build stopped: subcommand failed.
-01:09:07 soong bootstrap failed with: exit status 1
+01:23:38 soong bootstrap failed with: exit status 1
 ```
 
 ## artifact dir
 ```
 total 16
-drwxr-xr-x 2 runner runner 4096 Nov 29 01:09 .
-drwxr-xr-x 8 runner runner 4096 Nov 29 01:07 ..
--rw-r--r-- 1 runner runner   25 Nov 29 01:09 BUILD-FAILED.txt
--rw-r--r-- 1 runner runner   62 Nov 29 01:07 sync.log
+drwxr-xr-x 2 runner runner 4096 Nov 29 01:23 .
+drwxr-xr-x 8 runner runner 4096 Nov 29 01:21 ..
+-rw-r--r-- 1 runner runner   25 Nov 29 01:23 BUILD-FAILED.txt
+-rw-r--r-- 1 runner runner   62 Nov 29 01:21 sync.log
 ```
