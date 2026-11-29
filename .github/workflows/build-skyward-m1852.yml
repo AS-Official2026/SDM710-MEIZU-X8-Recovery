@@ -94,22 +94,28 @@ jobs:
           grep -m1 'fetch=' default.xml
           echo 'TWRP minimal manifest already removes 828 projects; no extra trim needed'
 
-      - name: Restore projects required by hidl fuzzers
+      - name: Restore projects required by hidl/cts modules
         run: |
           cd "$GITHUB_WORKSPACE/src/.repo/manifests"
-          # remove-minimal.xml 删掉了 test/vts-testcase/fuzz 等，但 hardware/interfaces
-          # 里 hidl-gen 自动生成的 *-vts.fuzzer 依赖 vts_proto_fuzzer_default，缺了会
-          # 让 soong 在生成 build.ninja 时直接失败（depends on undefined module）。
+          # remove-minimal.xml 删掉了 platform/cts 与 test/vts-testcase/fuzz，
+          # 但 hardware/interfaces 的 *-vts.fuzzer 需要 vts_proto_fuzzer_default，
+          # packages/modules/IPsec 的 CtsIkeTestCases 需要 cts_defaults。
+          # 只恢复这两个仓库（soong 仅需其 Android.bp，构建不会产出它们）。
           cat > restore.xml <<'XMLEOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <manifest>
+            <project path="cts" name="platform/cts" groups="cts,pdk" />
             <project path="test/vts-testcase/fuzz" name="platform/test/vts-testcase/fuzz" groups="pdk,tests" />
             <project path="external/oss-fuzz" name="platform/external/oss-fuzz" groups="pdk" />
           </manifest>
           XMLEOF
           sed -i 's#</manifest>#    <include name="restore.xml"/>\n</manifest>#' twrp-default.xml
-          echo "restore entries: $(grep -c '<project ' restore.xml)"
-          tail -5 twrp-default.xml
+          echo "restore.xml: $(grep -c '<project ' restore.xml) projects"
+          tail -6 twrp-default.xml
+          cd "$GITHUB_WORKSPACE/src"
+          repo manifest -o /tmp/final.xml >/dev/null 2>&1 && \
+            echo "final projects: $(grep -c '<project ' /tmp/final.xml)" && \
+            grep -E 'name="platform/(cts|test/vts-testcase/fuzz)"' /tmp/final.xml || echo 'WARN: restore not applied'
       - name: repo sync
         timeout-minutes: 150
         run: |
